@@ -63,7 +63,7 @@ nav.pinned {
     transition: 300ms;
     font-size: 32px;
     padding: 0px 20px;
-    grid-template-columns: calc(var(--nav-bar-pinned-height) - var(--logo-padding)) repeat(1, 1fr) 25%;
+    grid-template-columns: calc(var(--nav-bar-pinned-height) - var(--logo-padding)) repeat(1, 1fr) 30%;
 
 }
 
@@ -83,6 +83,44 @@ nav #logo {
 nav #title {
     display: grid;
     align-content: center;
+}
+
+nav #buttons {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-items: right;
+    grid-template-columns: 30% 5% 30% 5% 30%;
+
+}
+
+nav #buttons span {
+    position: relative;
+    font-size: 1.2rem;
+    font-family: 'Lilita One';
+    opacity: 0.7;
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    width: 100%;
+}
+
+nav #buttons button {
+    height: 100%;
+    background: none;
+    opacity: 0.7;
+    color: var(--text-bright);
+    border: none;
+    box-sizing: border-box;
+    align-content: center;
+    justify-content: center;
+    display: grid;
+    font-size: 1.2rem;
+    font-family: 'Lilita One';
+}
+
+nav #buttons button:hover {
+    opacity: 1;
 }
 
 nav #tools {
