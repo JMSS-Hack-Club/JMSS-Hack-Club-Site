@@ -10,10 +10,10 @@
 
     --background-dark: #17171d;
 
-    --text-light: #e1e1e1;
+    --text-light: #f1f8f4;
 
-    --nav-bar-height: 200px;
-
+    --nav-bar-height: 250px;
+    --nav-bar-pinned-height:calc(var(--nav-bar-height) / 4);
 }
 
 body {
@@ -33,16 +33,66 @@ nav {
     position: sticky;
     top: -1px;
     height: var(--nav-bar-height);
-    background: linear-gradient(45deg, var(--hc-red) 0%, var(--hc-orange) 100%);
+    background: linear-gradient(120deg, var(--hc-muted) 20%, var(--hc-red) 50%, var(--hc-orange) 100%);
+    background-size: 200vw;
+    background-position: -100vw;
     display: grid;
     align-content: center;
     padding: 0px 50px;
-    font-size: 3rem;
+    font-size: 85px;
+    font-family: 'Lilita One';
+    transition: 150ms;
+    grid-template-columns: 0px repeat(1, 1fr) 0px;
 }
 
 nav.pinned {
-    height: calc(var(--nav-bar-height) / 2);
-    transition: height 300ms;
+    --logo-padding: 25px;
+    height: var(--nav-bar-pinned-height);
+    background-position: 0vw;
+    transition: 300ms;
+    font-size: 32px;
+    padding: 0px 20px;
+    grid-template-columns: calc(var(--nav-bar-pinned-height) - var(--logo-padding)) repeat(1, 1fr) 25%;
+
+}
+
+nav div {
+    overflow: hidden;
+}
+
+nav #logo {
+    height: calc(var(--nav-bar-pinned-height) - var(--logo-padding));
+    background: url('../assets/jmss-hc-logo-64x64.png');
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+
+nav #title {
+    display: grid;
+    align-content: center;
+}
+
+nav #tools {
+    display: grid;
+    justify-content: right;
+}
+
+nav #tools button {
+    --user-pfp: url('../assets/default-pfp.png');
+    height: calc(var(--nav-bar-pinned-height) - var(--logo-padding));
+    aspect-ratio: 1;
+    background: var(--user-pfp);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    border: none;
+    opacity: 0.8;
+}
+
+nav #tools button:hover {
+    opacity: 1;
 }
 
 section#welcome {
