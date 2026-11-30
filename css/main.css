@@ -1,0 +1,50 @@
+:root {
+    --hc-red: #ec3750;
+    --hc-orange: #ff8c37;
+    --hc-yellow: #f1c40f;
+    --hc-green: #33d6a6;
+    --hc-cyan: #5bc0de;
+    --hc-blue: #338eda;
+    --hc-purple: #a633d6;
+    --hc-muted: #8492a6;
+
+    --background-dark: #17171d;
+
+    --text-light: #e1e1e1;
+
+    --nav-bar-height: 200px;
+
+}
+
+body {
+    display: grid;
+    background: var(--background-dark);
+    width: 100vw;
+    height: 200vh;
+
+    grid-template-rows: var(--nav-bar-height) repeat(1, 1fr);
+
+    box-sizing: border-box;
+    margin: 0;
+    color: var(--text-light);
+}
+
+nav {
+    position: sticky;
+    top: -1px;
+    height: var(--nav-bar-height);
+    background: linear-gradient(45deg, var(--hc-red) 0%, var(--hc-orange) 100%);
+    display: grid;
+    align-content: center;
+    padding: 0px 50px;
+    font-size: 3rem;
+}
+
+nav.pinned {
+    height: calc(var(--nav-bar-height) / 2);
+    transition: height 300ms;
+}
+
+section#welcome {
+    height: 50vh;
+}
