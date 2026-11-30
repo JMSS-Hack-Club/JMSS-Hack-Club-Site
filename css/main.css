@@ -10,7 +10,8 @@
 
     --background-dark: #17171d;
 
-    --text-light: #f1f8f4;
+    --text-bright: #f1f8f4;
+    --text-normal: #e1e1e1;
 
     --nav-bar-height: 250px;
     --nav-bar-pinned-height:calc(var(--nav-bar-height) / 4);
@@ -26,23 +27,33 @@ body {
 
     box-sizing: border-box;
     margin: 0;
-    color: var(--text-light);
+    color: var(--text-bright);
+    scroll-behavior: smooth;
+
+    font-family: 'Bree Serif';
 }
 
 nav {
+    z-index: 5;
     position: sticky;
     top: -1px;
     height: var(--nav-bar-height);
-    background: linear-gradient(120deg, var(--hc-muted) 20%, var(--hc-red) 50%, var(--hc-orange) 100%);
+    
+    background: linear-gradient(30deg, var(--hc-muted) 20%, var(--hc-red) 50%, var(--hc-orange) 100%);
     background-size: 200vw;
     background-position: -100vw;
+    
     display: grid;
-    align-content: center;
-    padding: 0px 50px;
-    font-size: 85px;
-    font-family: 'Lilita One';
-    transition: 150ms;
     grid-template-columns: 0px repeat(1, 1fr) 0px;
+    align-content: center;
+    
+    padding: 20px 50px;
+
+    font-size: 90px;
+    font-family: 'Lilita One';
+    
+    transition: 150ms;
+    box-sizing: border-box;
 }
 
 nav.pinned {
@@ -77,6 +88,7 @@ nav #title {
 nav #tools {
     display: grid;
     justify-content: right;
+    visibility: hidden;
 }
 
 nav #tools button {
@@ -95,6 +107,43 @@ nav #tools button:hover {
     opacity: 1;
 }
 
+.seperator.coloured {
+    height: 4px;
+    width: 100%;
+    position: relative;
+    margin: 5px 0px 20px 0px;
+    background: linear-gradient(30deg, var(--hc-red) 0%, var(--hc-yellow) 100%);
+}
+
+section {
+    margin-top: 50px;
+    /* position: relative; */
+}
+section div {
+    position: relative;
+}
+
 section#welcome {
     height: 50vh;
+    padding: 0px 50px;
+}
+
+section#welcome header {
+    font-size: 3rem;
+    font-family: 'Lilita One';
+    color: var(--text-normal);
+}
+
+section#welcome #content {
+    display: grid;
+}
+
+section#welcome #content #intro {
+    display: grid;
+    grid-template-columns: 65% 35%;
+}
+
+
+section .text-content {
+    font-size: 1.2rem;
 }
