@@ -115,6 +115,38 @@ nav #tools button:hover {
     background: linear-gradient(30deg, var(--hc-red) 0%, var(--hc-yellow) 100%);
 }
 
+nav.pinned #message-banner {
+    visibility: hidden;
+}
+
+
+
+#message-banner {
+    --banner-bg: #3d8426;
+    position: absolute;
+    background: var(--banner-bg);
+    color: var(--text-bright);
+    font-size: 1.5rem;
+    height: min-content;
+    border-radius: 0px 0px 10px 0px;
+    top: -2px;
+    padding: 10px;
+    display: flex;
+}
+
+#message-banner button {
+    position: relative;
+    height: 20px;
+    aspect-ratio: 1;
+    background: none;
+    border: 1px solid white;
+    color: white;
+    font-family: 'Lilita One';
+    align-self: center;
+    border-radius: 100%;
+    margin-left: 10px;
+}
+
 section {
     margin-top: 50px;
     /* position: relative; */
