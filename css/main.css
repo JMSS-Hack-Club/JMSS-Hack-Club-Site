@@ -134,16 +134,23 @@ section#welcome header {
     color: var(--text-normal);
 }
 
-section#welcome #content {
+section#welcome .content {
     display: grid;
 }
 
-section#welcome #content #intro {
+section#welcome  #intro {
     display: grid;
     grid-template-columns: 65% 35%;
 }
 
+section#welcome  #intro .image {
+    height: 300px;
+    background: url('../assets/pretend-club.png');
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
 
 section .text-content {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
 }
