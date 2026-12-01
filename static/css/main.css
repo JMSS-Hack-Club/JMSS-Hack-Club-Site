@@ -68,7 +68,7 @@ nav.pinned {
     /* transition: 300ms; */
     font-size: 32px;
     padding: 0px 20px;
-    grid-template-columns: calc(var(--nav-bar-pinned-height) - var(--logo-padding)) repeat(1, 1fr) 30%;
+    grid-template-columns: calc(var(--nav-bar-pinned-height) - var(--logo-padding)) repeat(1, 1fr) 50%;
 
 }
 
