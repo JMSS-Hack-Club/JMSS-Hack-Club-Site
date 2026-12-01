@@ -4,7 +4,7 @@ import secrets
 
 from authlib.integrations.flask_client import OAuth, OAuthError
 from dotenv import dotenv_values, load_dotenv
-from flask import Flask, jsonify, redirect, render_template, session, url_for
+from flask import Flask, jsonify, redirect, render_template, session, url_for, request
 from flask_sqlalchemy import SQLAlchemy
 from markupsafe import escape
 
@@ -39,7 +39,7 @@ def create_app():
     @app.route("/login")
     def login():
         redirect_uri = url_for("auth_callback", _external=True)
-        return oauth.jmsshc.authorize_redirect("http://localhost:9999/auth/callback")
+        return oauth.jmsshc.authorize_redirect(redirect_uri)
 
     @app.route("/auth/callback")
     def auth_callback():
@@ -78,5 +78,36 @@ def create_app():
     @login_required
     def test():
         return f"Hello, {escape(session['user']['name'])}!"
+
+    ALLOWED_PAGES = ['welcome','noticeboard','ships','rules']
+
+    def _is_ajax():
+        """
+        Returns true if the request looks like a JS navigation request
+        """
+        return request.headers.get("X-Requested-With") == "XMLHttpRequest"
+
+
+    def _render(page_name: str, **jinja_vars: Any):
+
+        if _is_ajax():
+            template = f"{page_name}.html"
+            return render_template(template, **jinja_vars), 200
+        else:
+            return render_template("base.html", page=page_name, **jinja_vars), 200
+
+
+    @app.route("/page/<string:page>", methods=["GET"])
+    def page_fragment(page: str, **kwargs):
+        """
+        returns page fragment
+        """
+        if page not in ALLOWED_PAGES:
+            if len(page) >= 10:
+                page = page[:6] + "..."
+            return render_template("404.html", url_string=page), 404
+
+        return _render(page, **kwargs)
+
 
     return app
