@@ -9,6 +9,7 @@
     --hc-muted: #8492a6;
 
     --background-dark: #17171d;
+    --background-darker: #0f0f13;
 
     --text-bright: #f1f8f4;
     --text-normal: #e1e1e1;
@@ -19,7 +20,6 @@
 }
 
 body {
-    display: grid;
     background: var(--background-dark);
     width: 100vw;
     min-height: 105vh;
@@ -197,7 +197,7 @@ nav.pinned #message-banner {
 }
 
 section {
-    margin-top: 50px;
+    margin-top: var(--nav-bar-pinned-height);
     /* position: relative; */
     padding: 0px 50px;
 }
@@ -263,4 +263,27 @@ section#rules .content {
 }
 .gradient-text.hc {
     background-image: linear-gradient(to right bottom, var(--hc-red) 0%, var(--hc-orange) 100%);
+}
+.gradient-text.jmsshc {
+    background-image: linear-gradient(140deg, var(--hc-green) 0%, var(--hc-blue) 25%, var(--hc-purple) 65%, var(--hc-muted) 90%);
+
+}
+
+.site-footer {
+    position: absolute;
+    bottom: 0;
+    height: 175px;
+    background-color: var(--background-darker);
+    display: grid;
+    padding: 20px;
+    width: 100vw;
+    box-sizing: border-box;
+}
+
+.site-footer #about span {
+    color: var(--hc-muted);
+    font-size: 14px;
+}
+.site-footer #about p {
+    margin-top: 0;
 }
