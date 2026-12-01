@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JMSS Hack Club</title>
-    <link rel="icon" href="./assets/jmss-hc-logo-64x64.png"/>
+    <link rel="icon" href="{{url_for('static',filename='assets/jmss-hc-logo-64x64.png')}}"/>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,100..900;1,100..900&family=Bree+Serif&family=Electrolize&family=Lilita+One&family=Lora:ital,wght@0,400..700;1,400..700&family=Oxygen+Mono&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
 
 </head>
 <body>
@@ -45,11 +45,19 @@
     </section>
 
     <section id="noticeboard" class="inactive">
-
+        <header>Noticeboard</header>
+        <div class="seperator coloured"></div>
+        <div class="content">
+            
+        </div>
     </section>
 
     <section id="ships" class="inactive">
+        <header>Club Ships</header>
+        <div class="seperator coloured"></div>
+        <div class="content">
 
+        </div>
     </section>
 
     <section id="rules" class="inactive">
@@ -98,7 +106,7 @@
         crossorigin="anonymous"
         referrerpolicy="no-referrer"
     ></script>
-    <script src="./js/main.js"></script>
+    <script src="{{url_for('static',filename='js/main.js')}}"></script>
 
 </body>
 </html>

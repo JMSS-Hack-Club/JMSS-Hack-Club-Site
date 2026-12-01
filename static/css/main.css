@@ -21,7 +21,7 @@ body {
     display: grid;
     background: var(--background-dark);
     width: 100vw;
-    height: 105vh;
+    min-height: 105vh;
 
 
     box-sizing: border-box;
@@ -242,6 +242,13 @@ section .text-content {
 section#rules ul {
     list-style:decimal;
 }
+
+section#rules ul ul {
+    list-style:circle;
+    color: var(--text-normal);
+}
+
+
 section#rules .content {
     margin-bottom: 50px;
 }
