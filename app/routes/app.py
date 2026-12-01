@@ -1,0 +1,40 @@
+import logging
+from typing import Any
+
+from flask import Blueprint, render_template, request, redirect, url_for
+
+bp = Blueprint("/", __name__)
+
+ALLOWED_PAGES = ['welcome','noticeboard','ships','rules']
+
+def _is_ajax():
+    """
+    Returns true if the request looks like a JS navigation request
+    """
+    return request.headers.get("X-Requested-With") == "XMLHttpRequest"
+
+
+def _render(page_name: str, **jinja_vars: Any):
+
+    if _is_ajax():
+        template = f"{page_name}.html"
+        return render_template(template, **jinja_vars), 200
+    else:
+        return render_template("base.html", page=page_name, **jinja_vars), 200
+
+
+@bp.route("/")
+def redirect_to_timetable():
+    return _render("base")
+
+
+
+@bp.route("/page/<string:page>", methods=["GET"])
+def page_fragment(page: str, **kwargs):
+    """
+    returns page fragment
+    """
+    if page not in ALLOWED_PAGES:
+        return render_template("404.html", url_string=page), 404
+
+    return _render(page, **kwargs)

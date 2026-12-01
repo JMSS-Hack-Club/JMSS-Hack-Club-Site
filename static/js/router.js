@@ -1,5 +1,6 @@
 const contentDiv = document.getElementById("content");
 const buttons = document.querySelectorAll(".nav-btn");
+var currentPage
 
 /**
  * Helper function. Loads a page fragment and pushes it to #content
@@ -20,12 +21,6 @@ async function loadPage(page, push = true) {
         return;
     }
 
-    // clear intervals and event listeners
-    window.pageIntervals.temporary.forEach((i) => clearInterval(i));
-    const eventListeners = window.eventListeners.temporary;
-    for (const [element, type, listener] of eventListeners) {
-        element.removeEventListener(type, listener);
-    }
     // replace view
     const html = await response.text();
     contentDiv.innerHTML = html;
@@ -65,11 +60,6 @@ async function loadPage(page, push = true) {
         b.classList.toggle("active", b.dataset.page === page),
     );
 
-    // push entry (new url)
-    if (push) {
-        const url = page === "timetable" ? "/app/timetable" : `/app/${page}`;
-        history.pushState({ page }, "", url);
-    }
 }
 
 // button listener (handles clicks)
