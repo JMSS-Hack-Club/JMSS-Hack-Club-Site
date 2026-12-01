@@ -12,6 +12,7 @@
 
     --text-bright: #f1f8f4;
     --text-normal: #e1e1e1;
+    --text-dim: #9f9f9f;
 
     --nav-bar-height: 250px;
     --nav-bar-pinned-height:calc(var(--nav-bar-height) / 4);
@@ -245,7 +246,7 @@ section#rules ul {
 
 section#rules ul ul {
     list-style:circle;
-    color: var(--text-normal);
+    color: var(--text-dim);
 }
 
 

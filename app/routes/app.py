@@ -31,7 +31,7 @@ def redirect_to_timetable():
 def serve_home():
     return _render("home")
 
-@bp.route("/page/<string:page>", methods=["GET"])
+@bp.route("/<string:page>", methods=["GET"])
 def page_fragment(page: str, **kwargs):
     """
     returns page fragment

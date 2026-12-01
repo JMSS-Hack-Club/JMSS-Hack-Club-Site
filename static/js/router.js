@@ -12,7 +12,7 @@ async function loadPage(page, push = true) {
     if (currentPage == page) return;
 
     // getch fragment
-    const response = await fetch(`/page/${page}`, {
+    const response = await fetch(`/${page}`, {
         headers: { "X-Requested-With": "XMLHttpRequest" },
     });
 
@@ -60,6 +60,10 @@ async function loadPage(page, push = true) {
         b.classList.toggle("active", b.dataset.page === page),
     );
 
+    if (push) {
+        const url = page === "home" ? "/home" : `/${page}`;
+        history.pushState({ page }, "", url);
+    }
 }
 
 // button listener (handles clicks)
