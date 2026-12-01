@@ -7,10 +7,11 @@ from flask import Flask, jsonify, redirect, render_template, request, session, u
 from flask_sqlalchemy import SQLAlchemy
 from markupsafe import escape
 
-from helpers.paths import resource_path
 from helpers.auth import login_required
+from helpers.paths import resource_path
 
 from .routes import register_routes
+
 
 def create_app():
     load_dotenv()
@@ -18,15 +19,16 @@ def create_app():
     app = Flask(
         "JMSSHC",
         template_folder=resource_path("templates"),
-        static_folder=resource_path("static")
+        static_folder=resource_path("static"),
     )
 
     app.secret_key = secrets.token_hex(32)
-    app.config.update(SESSION_COOKIE_SECURE=True, SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
-
-
+    app.config.update(
+        SESSION_COOKIE_SECURE=True,
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+    )
 
     register_routes(app)
-
 
     return app
