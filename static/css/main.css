@@ -254,10 +254,13 @@ section#rules .content {
     margin-bottom: 50px;
 }
 
-section#rules a {
+.gradient-text {
     color: transparent;
     text-decoration: none;
-    background: linear-gradient(to right bottom, var(--hc-red) 0%, var(--hc-purple) 100%);
+    background-image: linear-gradient(to right bottom, var(--hc-red) 0%, var(--hc-purple) 100%);
     background-clip: text;
 
+}
+.gradient-text.hc {
+    background-image: linear-gradient(to right bottom, var(--hc-red) 0%, var(--hc-orange) 100%);
 }
