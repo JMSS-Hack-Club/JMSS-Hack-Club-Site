@@ -1,1 +1,8 @@
+.venv/
 .env
+.build-env/
+__pycache__/
+instance/
+migrations/
+build/
+dist/
