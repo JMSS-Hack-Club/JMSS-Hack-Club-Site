@@ -21,17 +21,22 @@ body {
     display: grid;
     background: var(--background-dark);
     width: 100vw;
-    height: 200vh;
+    height: 105vh;
 
-    grid-template-rows: var(--nav-bar-height) repeat(1, 1fr);
 
     box-sizing: border-box;
     margin: 0;
     color: var(--text-bright);
     scroll-behavior: smooth;
 
+    align-content: baseline;
+
     font-family: 'Bree Serif';
 }
+
+/* #top-padding {
+    height: var(--nav-bar-height);
+} */
 
 nav {
     z-index: 5;
@@ -60,7 +65,7 @@ nav.pinned {
     --logo-padding: 25px;
     height: var(--nav-bar-pinned-height);
     background-position: 0vw;
-    transition: 300ms;
+    /* transition: 300ms; */
     font-size: 32px;
     padding: 0px 20px;
     grid-template-columns: calc(var(--nav-bar-pinned-height) - var(--logo-padding)) repeat(1, 1fr) 30%;
@@ -83,6 +88,8 @@ nav #logo {
 nav #title {
     display: grid;
     align-content: center;
+    user-select: none;
+    cursor: pointer;
 }
 
 nav #buttons {
@@ -91,7 +98,9 @@ nav #buttons {
     flex-direction: row;
     justify-items: right;
     grid-template-columns: 30% 5% 30% 5% 30%;
-
+    margin-right: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 nav #buttons span {
@@ -117,6 +126,7 @@ nav #buttons button {
     display: grid;
     font-size: 1.2rem;
     font-family: 'Lilita One';
+    cursor: pointer;
 }
 
 nav #buttons button:hover {
@@ -188,20 +198,24 @@ nav.pinned #message-banner {
 section {
     margin-top: 50px;
     /* position: relative; */
+    padding: 0px 50px;
 }
 section div {
     position: relative;
 }
 
-section#welcome {
-    height: 50vh;
-    padding: 0px 50px;
-}
-
-section#welcome header {
+section header {
     font-size: 3rem;
     font-family: 'Lilita One';
     color: var(--text-normal);
+}
+
+section.inactive {
+    display: none;
+}
+
+section#welcome {
+    height: 50vh;
 }
 
 section#welcome .content {
@@ -223,4 +237,19 @@ section#welcome  #intro .image {
 
 section .text-content {
     font-size: 1.4rem;
+}
+
+section#rules ul {
+    list-style:decimal;
+}
+section#rules .content {
+    margin-bottom: 50px;
+}
+
+section#rules a {
+    color: transparent;
+    text-decoration: none;
+    background: linear-gradient(to right bottom, var(--hc-red) 0%, var(--hc-purple) 100%);
+    background-clip: text;
+
 }

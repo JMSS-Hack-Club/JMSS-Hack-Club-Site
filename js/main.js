@@ -1,5 +1,15 @@
 
 
+function changeSection(target) {
+    $('section').each(function() {
+        if (this.id != target) {
+            this.classList.add('inactive')
+        } else {
+            this.classList.remove('inactive')
+        }
+    })
+}
+
 
 $(function() {
     const navbar = document.querySelector(".navbar")
@@ -8,6 +18,8 @@ $(function() {
         { threshold: [1] }
     );
     observer.observe(navbar);
+
+    
 })
 
 
