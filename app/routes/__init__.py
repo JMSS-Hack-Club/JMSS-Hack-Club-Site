@@ -25,7 +25,7 @@ def _register_utility_routes(app: Flask) -> None:
         page = request.url.split("/")[-1]
         if len(page) >= 15:
             page = page[:10] + "..."
-        return render_template("404.html", url_string=page), 404
+        return render_template("404.html"), 404
 
 
 def register_routes(app: Flask) -> None:

@@ -5,7 +5,7 @@ from flask import Blueprint, render_template, request, redirect, url_for
 
 bp = Blueprint("/", __name__)
 
-ALLOWED_PAGES = ['welcome','noticeboard','ships','rules']
+ALLOWED_PAGES = ['home','noticeboard','ships','rules']
 
 def _is_ajax():
     """
@@ -25,9 +25,11 @@ def _render(page_name: str, **jinja_vars: Any):
 
 @bp.route("/")
 def redirect_to_timetable():
-    return _render("base")
+    return redirect(url_for('/.serve_home'))
 
-
+@bp.route("/home")
+def serve_home():
+    return _render("home")
 
 @bp.route("/page/<string:page>", methods=["GET"])
 def page_fragment(page: str, **kwargs):
