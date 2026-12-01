@@ -22,10 +22,10 @@
 body {
     background: var(--background-dark);
     width: 100vw;
-    min-height: 105vh;
 
+    height: min-content;
 
-    box-sizing: border-box;
+    /* box-sizing: border-box; */
     margin: 0;
     color: var(--text-bright);
     scroll-behavior: smooth;
@@ -66,7 +66,7 @@ nav.pinned {
     --logo-padding: 25px;
     height: var(--nav-bar-pinned-height);
     background-position: 0vw;
-    /* transition: 300ms; */
+    transition: 300ms;
     font-size: 32px;
     padding: 0px 20px;
     grid-template-columns: calc(var(--nav-bar-pinned-height) - var(--logo-padding)) repeat(1, 1fr) 50%;
@@ -200,6 +200,7 @@ section {
     margin-top: var(--nav-bar-pinned-height);
     /* position: relative; */
     padding: 0px 50px;
+    min-height: 100vh;
 }
 section div {
     position: relative;
@@ -215,9 +216,6 @@ section.inactive {
     display: none;
 }
 
-section#welcome {
-    height: 50vh;
-}
 
 section#welcome .content {
     display: grid;
@@ -270,9 +268,9 @@ section#rules .content {
 }
 
 .site-footer {
-    position: absolute;
-    bottom: 0;
-    height: 175px;
+    position: relative;
+    top: 100%;
+    /* height: 175px; */
     background-color: var(--background-darker);
     display: grid;
     padding: 20px;
@@ -286,4 +284,13 @@ section#rules .content {
 }
 .site-footer #about p {
     margin-top: 0;
+}
+
+.site-footer .container {
+    display: grid;
+}
+
+.site-footer .social-icons a {
+    text-decoration: none;
+    color: var(--hc-muted);
 }

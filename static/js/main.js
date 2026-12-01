@@ -19,7 +19,8 @@ $(function() {
     );
     observer.observe(navbar);
 
-    
+
+    document.getElementById('footer-year').textContent = (new Date()).getFullYear()
 })
 
 
