@@ -26,27 +26,27 @@ def create_app():
     oauth = OAuth(app)
     oauth.register(
         name="jmsshc",
-        # client_id=os.getenv("OIDC_CLIENT_ID"),
-        # client_secret=os.getenv("OIDC_CLIENT_SECRET"),
-        # server_metadata_url=os.getenv("OIDC_ISSUER","https://auth.hackclub.com") + "/.well-known/openid-configuration",
-        # client_kwargs={
-        #     "scope":"openid profile email"
-        # }
+        client_id=os.getenv("OIDC_CLIENT_ID"),
+        client_secret=os.getenv("OIDC_CLIENT_SECRET"),
+        server_metadata_url=os.getenv("OIDC_ISSUER","https://auth.hackclub.com") + "/.well-known/openid-configuration",
+        client_kwargs={
+            "scope":"openid profile email name verification_status slack_id"
+        }
     )
 
-    db = SQLAlchemy(app)
+    # db = SQLAlchemy(app)
 
     @app.route("/login")
     def login():
         redirect_uri = url_for("auth_callback", _external=True)
-        return oauth.jmsshc.authorize_redirect(redirect_uri)
+        return oauth.jmsshc.authorize_redirect("http://localhost:9999/auth/callback")
 
     @app.route("/auth/callback")
     def auth_callback():
         try:
             token = oauth.jmsshc.authorize_access_token()
-        except OAuthError:
-            return "Login failed"
+        except OAuthError as e:
+            return f"Login failed: {e.error}", 400
         claims = token["userinfo"]
         session.clear()
         session["user"] = {
@@ -54,7 +54,7 @@ def create_app():
             "email":claims.get("email"),
             "name": claims.get("name")
             }
-        return redirect(url_for("dash"))
+        return redirect(url_for("test"))
 
     def login_required(view):
         @functools.wraps(view)
@@ -64,7 +64,7 @@ def create_app():
             return view(*args, **kwargs)
         return wrapped
 
-    @app.route("logout")
+    @app.route("/logout")
     @login_required
     def logout():
         session.clear()
