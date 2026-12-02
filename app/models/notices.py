@@ -19,23 +19,24 @@ class Notice(db.Model):
 
     date:Mapped[date] = mapped_column(Date)
 
-    scope:Mapped[str] = mapped_column(default='private')
+    public:Mapped[bool] = mapped_column(default=False)
 
     def __init__(self,
                  owner_sub:str,
                  title='Untitled Notice',
                  content:str='',
-                 scope:str='private'
+                 public:bool=False
                  ) -> None:
         self.title = title
         self.content = content
         self.date = datetime.now().date()
-        self.scope = scope
+        self.public = public
 
     def serialise(self)->dict:
         return {
             "id": self.id,
             "title":self.title,
             "content":self.content,
+            "scope": self.public,
             "date":self.date.isoformat()
         }

@@ -35,7 +35,7 @@ def serve_home():
 @bp.route("/noticeboard")
 def serve_noticeboard():
     if "user" in session:
-        return _render("noticeboard", can_upload_notice=(Perms.CREATE_NOTICE | Perms.CREATE_PUBLIC_NOTICE in session['user']['perms']))
+        return _render("noticeboard", can_create_notice=(Perms.CREATE_NOTICE | Perms.CREATE_PUBLIC_NOTICE in session["user"]["perms"]), can_create_public_notice=(Perms.CREATE_PUBLIC_NOTICE in session["user"]["perms"]))
     return _render("noticeboard")
 
 @bp.route("/ships")

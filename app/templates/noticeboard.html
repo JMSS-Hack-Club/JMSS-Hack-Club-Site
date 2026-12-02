@@ -4,10 +4,28 @@
     <div class="seperator coloured"></div>
     {% if can_create_notice %}
     <div id="toolbar">
-        <form>
-            <input type="text">
-        </form>
     </div>
+    <form id="notice-creation-form" >
+        <div class="field-group">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" maxlength="100" required class="field-input"
+                placeholder="Short title">
+        </div>
+
+        <div class="field-group">
+            <label for="content">Content</label>
+            <input id="content" name="content" type="text" maxlength="1000" class="field-input"
+                placeholder="A description for your notice. **Supports markdown**">
+        </div>
+
+        {% if can_create_public_notice %}
+        <div class="field-group">
+            <label for="public">Public</label>
+            <input id="public" name="public" type="checkbox" class="field-input">
+        </div>
+        {% endif %}
+
+    </form>
     {% endif %}
     <div id="board">
         
