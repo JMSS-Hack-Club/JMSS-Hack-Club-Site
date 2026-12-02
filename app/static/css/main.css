@@ -35,6 +35,8 @@ body {
     align-content: baseline;
 
     font-family: 'Bree Serif';
+    overflow-y: scroll;
+    overflow-x: hidden;
 }
 
 /* #top-padding {

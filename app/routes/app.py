@@ -18,7 +18,8 @@ def _is_ajax():
 
 
 def _render(page_name: str, **jinja_vars: Any):
-
+    if page_name not in ALLOWED_PAGES:
+        return render_template("404.html", url_string=page_name), 404
     if _is_ajax():
         template = f"{page_name}.html"
         return render_template(template, **jinja_vars), 200
@@ -46,7 +47,7 @@ def serve_noticeboard():
 def serve_ships():
     return _render("ships")
 
-@bp.route("/route")
+@bp.route("/rules")
 def serve_rules():
     return _render("rules")
 

@@ -111,55 +111,57 @@
 
 
     <script>
-        var primed = false
-        const postBtn = document.getElementById('post-button')
-        let to;
-        $('#notice-creation-form').on('submit',
-        async function(e) {
-                console.log('submit')
-                e.preventDefault();
-                if (!primed) {
-                    primed = true
-                    postBtn.textContent = "Confirm Post"
-                    postBtn.classList.add('primed')
-                    to = setTimeout(()=>{
-                        primed = false
-                        postBtn.textContent = "Post?"
-                        postBtn.classList.remove('primed')
-
-                    }, 3000)
-                    return
-                }
-
-                clearTimeout(to)
-                primed = false
-                postBtn.textContent = "Post?"
-                postBtn.classList.remove('primed')
-
-
-                const formData = new FormData(this)
-                var object = {};
-                formData.forEach((value, key) => {
-                    object[key] = value;
-                });
-                const response = await fetch('/api/notices',
-                    {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(object)
+        (()=>{
+            var primed = false
+            const postBtn = document.getElementById('post-button')
+            let to;
+            $('#notice-creation-form').on('submit',
+            async function(e) {
+                    console.log('submit')
+                    e.preventDefault();
+                    if (!primed) {
+                        primed = true
+                        postBtn.textContent = "Confirm Post"
+                        postBtn.classList.add('primed')
+                        to = setTimeout(()=>{
+                            primed = false
+                            postBtn.textContent = "Post?"
+                            postBtn.classList.remove('primed')
+    
+                        }, 3000)
+                        return
                     }
-
-                )
-
-                if (!response.ok) {
-                    throw new Error(`${response.status} : ${response.statusText}`)
+    
+                    clearTimeout(to)
+                    primed = false
+                    postBtn.textContent = "Post?"
+                    postBtn.classList.remove('primed')
+    
+    
+                    const formData = new FormData(this)
+                    var object = {};
+                    formData.forEach((value, key) => {
+                        object[key] = value;
+                    });
+                    const response = await fetch('/api/notices',
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(object)
+                        }
+    
+                    )
+    
+                    if (!response.ok) {
+                        throw new Error(`${response.status} : ${response.statusText}`)
+                    }
+                    this.reset()
+                    buildBoard()
                 }
-                this.reset()
-                buildBoard()
-            }
-        )
+            )
+        })
 
     </script>
 
