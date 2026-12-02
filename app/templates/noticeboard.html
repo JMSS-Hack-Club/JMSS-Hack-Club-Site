@@ -3,9 +3,15 @@
     <header>Noticeboard</header>
     <div class="seperator coloured"></div>
     {% if can_create_notice %}
+    <style>
+        form.hidden {
+            display: none;
+        }
+    </style>
     <div id="toolbar">
+        <button type="button" onclick="document.getElementById('notice-creation-form').classList.toggle('hidden')">New Notice</button>
     </div>
-    <form id="notice-creation-form">
+    <form id="notice-creation-form" class="hidden">
         <div class="field-group">
             <label for="title">Title</label>
             <input id="title" name="title" type="text" maxlength="100" required class="field-input"
@@ -28,6 +34,8 @@
         <button type="submit">Submit</button>
 
     </form>
+
+
 
     <script>
         $('#notice-creation-form').on('submit',

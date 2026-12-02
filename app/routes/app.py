@@ -47,8 +47,12 @@ def serve_ships():
     return _render("ships")
 
 @bp.route("/route")
-def server_rules():
+def serve_rules():
     return _render("rules")
+
+@bp.route("/workshop")
+def serve_workshop():
+    return _render("workshop")
 
 @bp.route("/page/<string:page>", methods=["GET"])
 def page_fragment(page: str, **kwargs):

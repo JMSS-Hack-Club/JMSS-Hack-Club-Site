@@ -25,7 +25,7 @@ def create_app():
     db_file = Path("./data/database.sqlite")
 
     app.config.update(
-        SECRET_KEY=secrets.token_hex(32),
+        SECRET_KEY=os.getenv('SECRET_KEY'),
         SESSION_COOKIE_SECURE=True,
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
