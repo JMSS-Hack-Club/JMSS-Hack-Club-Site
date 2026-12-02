@@ -34,9 +34,10 @@ def create_notice():
     data = request.get_json()
     if "user" not in session:
         return _json_error("You are not authorised to modify the database", 403)
-    if not Perms.CREATE_NOTICE in session['user']['perms']:
+    user_perms = Perms(session["user"]["perms"])
+    if not Perms.CREATE_NOTICE in user_perms:
         return _json_error("You are not authorised to create a notice", 403)
-    if not Perms.CREATE_PUBLIC_NOTICE in session['user']['perms'] and data['public']:
+    if not Perms.CREATE_PUBLIC_NOTICE in user_perms and data['public']:
         return _json_error("You are not authorised to create a public notice", 403)
     
     notice = Notice(title=data.get("title"), content=data.get("content"), owner_sub=session["user"]["sub"], public=data.get('public'))
@@ -57,7 +58,7 @@ def delete_notice():
     if "user" not in session:
         return _json_error("You are not authorised to modify the database", 403)
 
-    user_perms = session["user"]["perms"]
+    user_perms = Perms(session["user"]["perms"])
 
     if Perms.DELETE_NOTICE in user_perms:
         if notice.user_sub == user_perms or Perms.DELETE_OTHERS_NOTICE in user_perms:
@@ -84,10 +85,10 @@ def add_user():
     if "user" in session:
         user = User.query.filter(User.id == session["user"]["sub"]).first()
         if not user:
-            new_user = User(sub=session["user"]["sub"])
-            perms = Perms.CREATE_NOTICE
-            db.session.add(new_user)
-            db.session.commit()
-            return _json_success({'user':new_user.serialise()})
-        return _json_error(f'User <{session['user']['sub']}> already exists')
-    return _json_error('You are not authorised to add a user')
+            user = User(sub=session["user"]["sub"])
+            db.session.add(user)
+        user.permissions = data.get('perms')
+        # return _json_error(f'User <{session['user']['sub']}> already exists')
+        db.session.commit()
+        return _json_success({'user':user.serialise()})
+    return _json_error('You are not authorised to add a user', 403)

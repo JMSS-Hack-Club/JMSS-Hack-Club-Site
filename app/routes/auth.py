@@ -49,7 +49,7 @@ def callback():
         "name": claims.get("name"),
         "perms": permissions
         }
-    return redirect(url_for("auth.test"))
+    return redirect(url_for("/.serve_home"))
 
 @bp.route("/logout")
 @login_required
