@@ -2,10 +2,15 @@ from enum import IntEnum, IntFlag, auto
 
 
 class Perms(IntFlag):
+
+    VIEW_PRIVATE_NOTICE = auto()
+
     CREATE_NOTICE = auto()
     DELETE_NOTICE = auto()
     CREATE_PUBLIC_NOTICE = auto()
     DELETE_OTHERS_NOTICE = auto()
+
+    VIEW_PRIVATE_SHIP = auto()
 
     UPLOAD_SHIP = auto()
     UPLOAD_PUBLIC_SHIP = auto()

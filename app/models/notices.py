@@ -15,15 +15,22 @@ class Notice(db.Model):
     title:Mapped[str] = mapped_column(nullable=False, default="Notice")
     content:Mapped[str] = mapped_column(default="")
 
+    owner_sub:Mapped[str] = mapped_column(nullable=False)
+
     date:Mapped[date] = mapped_column(Date)
 
+    scope:Mapped[str] = mapped_column(default='private')
+
     def __init__(self,
+                 owner_sub:str,
                  title='Untitled Notice',
-                 content='',
+                 content:str='',
+                 scope:str='private'
                  ) -> None:
         self.title = title
         self.content = content
         self.date = datetime.now().date()
+        self.scope = scope
 
     def serialise(self)->dict:
         return {
