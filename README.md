@@ -3,4 +3,20 @@
 Welcome to the official JMSS Hack Club!
 View updates on our club, our members' projects and any upcoming events!
 
+For club members, you have access to the equipment and materials portal.
+
+
+# Workings
+This is hosted on Hack Club Nest. 
+
+Front end written in HTML, CSS & JS using:
+- jQuery
+- Marked.js
+- FontAwesome
+
+Back end written in Python using:
+- Flask
+- SQLAlchemy
+
+Authentication uses Hack Club auth OIDC. The database only stores user id and permissions.
 
