@@ -1,6 +1,9 @@
 from typing import Any
 
-from flask import Blueprint, redirect, render_template, request, url_for
+from flask import Blueprint, redirect, render_template, request, url_for, session
+
+from ..helpers.permissions import user_has_permissions, Perms
+
 
 bp = Blueprint("/", __name__)
 
@@ -29,6 +32,12 @@ def redirect_to_timetable():
 @bp.route("/home")
 def serve_home():
     return _render("home")
+
+@bp.route("/noticeboard")
+def serve_noticeboard():
+    return _render("noticeboard", can_upload_notice=user_has_permissions(session['user']['sub'], 
+        Perms.CREATE_NOTICE | Perms.CREATE_PUBLIC_NOTICE
+        ))
 
 @bp.route("/<string:page>", methods=["GET"])
 def page_fragment(page: str, **kwargs):

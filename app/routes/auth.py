@@ -10,8 +10,8 @@ from flask import (
 )
 from markupsafe import escape
 
-from helpers.auth import login_required
-from helpers.permissions import Perms
+from app.helpers.auth import login_required
+from app.helpers.permissions import Perms, Group
 
 from ..models import User
 
@@ -27,6 +27,8 @@ oauth.register(
         "scope":"openid profile email name verification_status slack_id"
     }
 )
+
+base_permission = Perms(0)
 
 
 @bp.route("/login")
@@ -64,11 +66,3 @@ def main_page():
 def test():
     return f"Hello, {escape(session['user']['name'])}!"
 
-def get_user_permissions(sub) -> list[str]:
-    return []
-
-def user_has_permissions(sub:str, permissions : Perms) -> bool:
-    user:User = User.query.filter(User.id == sub).first_or_404()
-    if not user:
-        return False
-    return permissions in user.permissions

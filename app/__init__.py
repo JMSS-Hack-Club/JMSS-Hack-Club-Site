@@ -3,7 +3,7 @@ import secrets
 from dotenv import load_dotenv
 from flask import Flask
 
-from helpers.paths import resource_path
+from app.helpers.paths import resource_path
 
 from .routes import register_routes
 
