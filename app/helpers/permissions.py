@@ -30,6 +30,7 @@ class Group(IntEnum):
 
 def get_user_perms(sub:str)->Perms:
     from ..models import User
+    print(sub)
     user = User.query.filter(User.sub == sub).first()
     user_perms = Perms(0)
     if user:

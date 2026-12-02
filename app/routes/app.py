@@ -2,7 +2,7 @@ from typing import Any
 
 from flask import Blueprint, redirect, render_template, request, session, url_for
 
-from ..helpers.permissions import Perms
+from ..helpers.permissions import Perms, get_user_perms
 
 from ..models import User
 
@@ -38,11 +38,7 @@ def serve_home():
 def serve_noticeboard():
     print(session)
     if "user" in session:
-        user = User.query.filter(User.sub == session['user']['sub']).first()
-        if user:
-            assert type(user) is User
-            user_perms = Perms(user.permissions)
-            print(user_perms)
+            user_perms = get_user_perms(session["user"]["sub"])
             return _render("noticeboard", can_create_notice=Perms.CREATE_NOTICE in user_perms, can_create_public_notice=Perms.CREATE_PUBLIC_NOTICE in user_perms)
     return _render("noticeboard")
 

@@ -6,7 +6,7 @@ from ..models import Notice, User
 from ..extensions import db
 
 from ..helpers.server import _json_success, _json_error
-from ..helpers.permissions import Perms
+from ..helpers.permissions import Perms, get_user_perms
 from ..helpers.auth import login_required
 
 from sqlalchemy.exc import SQLAlchemyError
@@ -34,10 +34,10 @@ def create_notice():
     data = request.get_json()
     if "user" not in session:
         return _json_error("You are not authorised to modify the database", 403)
-    user_perms = Perms(session["user"]["perms"])
+    user_perms = get_user_perms(session["user"]["sub"])
     if not Perms.CREATE_NOTICE in user_perms:
         return _json_error("You are not authorised to create a notice", 403)
-    if not Perms.CREATE_PUBLIC_NOTICE in user_perms and data['public']:
+    if not Perms.CREATE_PUBLIC_NOTICE in user_perms and data.get('public', False):
         return _json_error("You are not authorised to create a public notice", 403)
     
     notice = Notice(title=data.get("title"), content=data.get("content"), owner_sub=session["user"]["sub"], public=data.get('public'))
@@ -58,7 +58,7 @@ def delete_notice():
     if "user" not in session:
         return _json_error("You are not authorised to modify the database", 403)
 
-    user_perms = Perms(session["user"]["perms"])
+    user_perms = get_user_perms(session["user"]["sub"])
 
     if Perms.DELETE_NOTICE in user_perms:
         if notice.user_sub == user_perms or Perms.DELETE_OTHERS_NOTICE in user_perms:
