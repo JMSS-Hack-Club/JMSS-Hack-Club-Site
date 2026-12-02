@@ -87,6 +87,7 @@ nav #logo {
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
+    align-self: center;
 }
 
 
@@ -102,41 +103,12 @@ nav #buttons {
     display: flex;
     flex-direction: row;
     justify-items: right;
-    grid-template-columns: 30% 5% 30% 5% 30%;
+    /* grid-template-columns: 30% 5% 30% 5% 30%; */
     margin-right: 10px;
     box-sizing: border-box;
-    overflow: hidden;
+    overflow: visible;
 }
 
-nav #buttons span {
-    position: relative;
-    font-size: 1.2rem;
-    font-family: 'Lilita One';
-    opacity: 0.7;
-    display: grid;
-    align-content: center;
-    justify-content: center;
-    width: 100%;
-}
-
-nav #buttons button {
-    height: 100%;
-    background: none;
-    opacity: 0.7;
-    color: var(--text-bright);
-    border: none;
-    box-sizing: border-box;
-    align-content: center;
-    justify-content: center;
-    display: grid;
-    font-size: 1.2rem;
-    font-family: 'Lilita One';
-    cursor: pointer;
-}
-
-nav #buttons button:hover {
-    opacity: 1;
-}
 
 nav #tools {
     display: grid;
@@ -172,6 +144,67 @@ nav.pinned #message-banner {
     visibility: hidden;
 }
 
+nav #buttons ul {
+	list-style:none;
+	position:relative;
+	float:left;
+	margin:0;
+	padding:0;
+    /* align-items: center ;
+    display: grid; */
+}
+
+nav #buttons ul a {
+    /* width: min-content; */
+	text-decoration:none;
+	padding:0 15px;
+    height: 100%;
+    opacity: 0.7;
+    color: var(--text-bright);
+    border: none;
+    box-sizing: border-box;
+    align-content: center;
+    justify-content: center;
+    display: grid;
+    font-size: 1.6rem;
+    font-family: 'Lilita One';
+    cursor: pointer;
+    height: var(--nav-bar-pinned-height);
+}
+
+nav #buttons ul a:hover {
+    opacity: 1;
+}
+
+
+nav #buttons ul li {
+	position:relative;
+	float:left;
+	margin:0;
+	padding:0
+}
+
+
+
+nav #buttons ul ul {
+	display:none;
+	position:absolute;
+	top:var(--nav-bar-pinned-height);
+	left:0;
+	background:var(--background-dim);
+	padding:0
+}
+
+nav #buttons ul ul li {
+	float:none;
+	width:200px
+}
+
+nav #buttons ul li:hover > ul
+{   
+    overflow: visible;
+	display:block
+}
 
 
 #message-banner {
