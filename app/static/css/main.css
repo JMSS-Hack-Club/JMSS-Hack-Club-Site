@@ -73,7 +73,7 @@ nav.pinned {
     transition: 300ms;
     font-size: 32px;
     padding: 0px 20px;
-    grid-template-columns: calc(var(--nav-bar-pinned-height) - var(--logo-padding)) repeat(1, 1fr) 50%;
+    grid-template-columns: calc(var(--nav-bar-pinned-height) - var(--logo-padding)) repeat(1, 1fr) max-content;
 
 }
 
@@ -106,6 +106,8 @@ nav #buttons {
     /* grid-template-columns: 30% 5% 30% 5% 30%; */
     margin-right: 10px;
     box-sizing: border-box;
+}
+nav.pinned #buttons {
     overflow: visible;
 }
 
