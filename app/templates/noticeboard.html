@@ -5,7 +5,7 @@
     {% if can_create_notice %}
     <div id="toolbar">
     </div>
-    <form id="notice-creation-form" >
+    <form id="notice-creation-form">
         <div class="field-group">
             <label for="title">Title</label>
             <input id="title" name="title" type="text" maxlength="100" required class="field-input"
@@ -25,7 +25,41 @@
         </div>
         {% endif %}
 
+        <button type="submit">Submit</button>
+
     </form>
+
+    <script>
+        $('#notice-creation-form').on('submit',
+        async function(e) {
+                console.log('submit')
+                e.preventDefault();
+                const formData = new FormData(this)
+                var object = {};
+                formData.forEach((value, key) => {
+                    object[key] = value;
+                });
+                const response = await fetch('/api/notices',
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(object)
+                    }
+
+                )
+
+                if (!response.ok) {
+                    throw new Error(`${response.status} : ${response.statusText}`)
+                }
+                const data = await response.json()
+                console.log(data)
+            }
+        )
+
+    </script>
+
     {% endif %}
     <div id="board">
         

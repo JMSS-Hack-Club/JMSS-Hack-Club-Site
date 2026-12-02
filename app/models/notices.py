@@ -31,6 +31,7 @@ class Notice(db.Model):
         self.content = content
         self.date = datetime.now().date()
         self.public = public
+        self.owner_sub = owner_sub
 
     def serialise(self)->dict:
         return {

@@ -17,6 +17,7 @@ class User(db.Model):
     def __init__(self, sub:str, permissions:Perms|None = None):
         if not permissions:
             permissions = Perms(0)
+        self.permissions = permissions
         self.sub = sub
 
     def serialise(self)->dict:

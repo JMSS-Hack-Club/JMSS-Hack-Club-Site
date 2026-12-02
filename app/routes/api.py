@@ -90,5 +90,6 @@ def add_user():
         user.permissions = data.get('perms')
         # return _json_error(f'User <{session['user']['sub']}> already exists')
         db.session.commit()
+        session["user"]["perms"] = user.permissions
         return _json_success({'user':user.serialise()})
     return _json_error('You are not authorised to add a user', 403)

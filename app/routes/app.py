@@ -4,6 +4,8 @@ from flask import Blueprint, redirect, render_template, request, session, url_fo
 
 from ..helpers.permissions import Perms
 
+from ..models import User
+
 bp = Blueprint("/", __name__)
 
 ALLOWED_PAGES = ['home','noticeboard','ships','rules']
@@ -34,9 +36,14 @@ def serve_home():
 
 @bp.route("/noticeboard")
 def serve_noticeboard():
+    print(session)
     if "user" in session:
-        user_perms = Perms(session["user"]["perms"])
-        return _render("noticeboard", can_create_notice=(Perms.CREATE_NOTICE | Perms.CREATE_PUBLIC_NOTICE in user_perms), can_create_public_notice=(Perms.CREATE_PUBLIC_NOTICE in user_perms))
+        user = User.query.filter(User.sub == session['user']['sub']).first()
+        if user:
+            assert type(user) is User
+            user_perms = Perms(user.permissions)
+            print(user_perms)
+            return _render("noticeboard", can_create_notice=Perms.CREATE_NOTICE in user_perms, can_create_public_notice=Perms.CREATE_PUBLIC_NOTICE in user_perms)
     return _render("noticeboard")
 
 @bp.route("/ships")

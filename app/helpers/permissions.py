@@ -26,3 +26,14 @@ class Group(IntEnum):
     CLUB_MEMBER = Perms.CREATE_NOTICE + Perms.DELETE_NOTICE + Perms.UPLOAD_SHIP + Perms.UPLOAD_PUBLIC_SHIP + Perms.DELETE_SHIP 
     CLUB_COLEADER = CLUB_MEMBER + Perms.CREATE_PUBLIC_NOTICE + Perms.DELETE_OTHERS_NOTICE + Perms.DELETE_OTHERS_SHIP
     CLUB_LEADER = CLUB_COLEADER + Perms.UPDATE_MEMBERS
+
+
+def get_user_perms(sub:str)->Perms:
+    from ..models import User
+    user = User.query.filter(User.sub == sub).first()
+    user_perms = Perms(0)
+    if user:
+        assert type(user) is User
+        user_perms = Perms(user.permissions)
+        print(user_perms)
+    return user_perms
