@@ -1,0 +1,5 @@
+section#noticeboard #board .notice {
+    background: var(--background-darker);
+    margin: 20px;
+    padding: 20px;
+}

@@ -10,9 +10,11 @@ $(async function() {
     if (!response.ok) {
         throw new Error(`${response.status} : ${response.statusText}`)
     }
-    const data = response.json()
+    const data = await response.json()
 
-    const $board = $('#board')
+    console.log(data)
+
+    const board = document.getElementById('board')
 
 
     for (const notice of data['notices']) {
@@ -25,7 +27,7 @@ $(async function() {
             <div class="text">${marked.parse(notice['content'])}</div
         `
 
-        $board.appendChild(n)
+        board.appendChild(n)
     }
 
 })
