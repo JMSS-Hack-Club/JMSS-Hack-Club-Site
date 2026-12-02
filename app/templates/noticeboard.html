@@ -4,14 +4,88 @@
     <div class="seperator coloured"></div>
     {% if can_create_notice %}
     <style>
+
+        #toolbar {
+            margin-bottom: 20px;
+        }
+        #toolbar button {
+            padding: 10px 20px;
+            background-color: #e1e1e1;
+            border-radius: 5px;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        form {
+            padding: 20px;
+            background: 
+                linear-gradient(#0000004e 0%),
+                radial-gradient(circle at 0% 100%, var(--hc-muted) 0%, transparent 50%),
+                linear-gradient(to left bottom, var(--hc-orange) 0%, transparent 40%),
+                var(--hc-red);
+            display: grid;
+            /* justify-content: right; */
+            border-radius: 10px;
+        }
+
         form.hidden {
             display: none;
+        }
+
+        form header {
+            color: var(--text-bright);
+            border-bottom: 3px solid var(--hc-muted);
+        }
+            
+        form .field-group {
+            width: 100%;
+            display: grid;
+            column-count: 2;
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+
+        .field-group input {
+            background-color: var(--background-dark);
+            border: 1px solid var(--hc-muted);
+            color: var(--text-normal);
+            font-size: 1.2rem;
+        }
+        .field-group label {
+            font-size: 1.4rem;
+        }
+
+        .field-group textarea#content {
+            height: 100px;
+            text-align: left;
+            resize: vertical;
+            background-color: var(--background-dark);
+            border: 1px solid var(--hc-muted);
+            color: var(--text-normal);
+            font-size: 1.2rem;
+        }
+
+        #post-button {
+            margin-top: 20px;
+            position: relative;
+            right: 0;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+
+            /* background-color: var(--hc-cyan); */
+            background-color: var(--hc-green);
+            color: var(--text-bright);
+        }
+
+        #post-button.primed {
+            font-weight: bolder;
         }
     </style>
     <div id="toolbar">
         <button type="button" onclick="document.getElementById('notice-creation-form').classList.toggle('hidden')">New Notice</button>
     </div>
     <form id="notice-creation-form" class="hidden">
+        <header>New Notice</header>
         <div class="field-group">
             <label for="title">Title</label>
             <input id="title" name="title" type="text" maxlength="100" required class="field-input"
@@ -20,8 +94,7 @@
 
         <div class="field-group">
             <label for="content">Content</label>
-            <input id="content" name="content" type="text" maxlength="1000" class="field-input"
-                placeholder="A description for your notice. **Supports markdown**">
+            <textarea id="content" name="content"  placeholder="Enter text"></textarea>
         </div>
 
         {% if can_create_public_notice %}
@@ -31,17 +104,39 @@
         </div>
         {% endif %}
 
-        <button type="submit">Submit</button>
+        <button id="post-button" type="submit">Post?</button>
 
     </form>
 
 
 
     <script>
+        var primed = false
+        const postBtn = document.getElementById('post-button')
+        let to;
         $('#notice-creation-form').on('submit',
         async function(e) {
                 console.log('submit')
                 e.preventDefault();
+                if (!primed) {
+                    primed = true
+                    postBtn.textContent = "Confirm Post"
+                    postBtn.classList.add('primed')
+                    to = setTimeout(()=>{
+                        primed = false
+                        postBtn.textContent = "Post?"
+                        postBtn.classList.remove('primed')
+
+                    }, 3000)
+                    return
+                }
+
+                clearTimeout(to)
+                primed = false
+                postBtn.textContent = "Post?"
+                postBtn.classList.remove('primed')
+
+
                 const formData = new FormData(this)
                 var object = {};
                 formData.forEach((value, key) => {
@@ -61,6 +156,7 @@
                 if (!response.ok) {
                     throw new Error(`${response.status} : ${response.statusText}`)
                 }
+                this.reset()
                 buildBoard()
             }
         )

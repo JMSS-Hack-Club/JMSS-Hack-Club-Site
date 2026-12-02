@@ -1,6 +1,6 @@
 section#noticeboard #board .notice {
-    background: var(--background-darker);
-    margin: 20px;
+    background: var(--background-dim);
+    margin: 20px 0;
     padding: 20px;
 }
 
@@ -12,4 +12,10 @@ section#noticeboard #board .notice .date {
 section#noticeboard #board .notice .text {
     color: var(--text-normal);
     font-size: 1.1rem;
+}
+
+section#noticeboard #board .notice .text blockquote {
+    margin-left: 26px;
+    padding-left: 10px;
+    border-left: 4px solid var(--hc-purple);
 }
