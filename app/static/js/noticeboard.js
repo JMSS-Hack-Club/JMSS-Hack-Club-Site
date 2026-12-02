@@ -1,5 +1,4 @@
-$(async function() {
-
+async function buildBoard() {
     const response = await fetch('/api/notices',
         {
             method: 'GET'
@@ -15,7 +14,7 @@ $(async function() {
     console.log(data)
 
     const board = document.getElementById('board')
-
+    board.innerHTML = ''
 
     for (const notice of data['notices']) {
         
@@ -30,5 +29,10 @@ $(async function() {
 
         board.appendChild(n)
     }
+}
+
+$(async function() {
+    buildBoard()
+
 
 })
