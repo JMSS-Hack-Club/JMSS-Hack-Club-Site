@@ -1,11 +1,13 @@
 from flask import Flask, jsonify, render_template, request
 
+from .api import bp as api_bp
 from .app import bp as app_bp
 from .auth import bp as auth_bp
 
 BLUEPRINTS = (
+    (api_bp, "/api"),
     (app_bp, "/"),
-    (auth_bp, "/auth")
+    (auth_bp, "/auth"),
 )
 
 

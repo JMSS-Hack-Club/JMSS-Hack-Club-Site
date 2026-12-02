@@ -7,7 +7,6 @@ from app.helpers.paths import resource_path
 
 from .routes import register_routes
 
-
 def create_app():
     load_dotenv()
 
@@ -24,6 +23,8 @@ def create_app():
         SESSION_COOKIE_SAMESITE="Lax",
     )
 
+    from .models import create_db
+    create_db(app)
     register_routes(app)
 
     return app

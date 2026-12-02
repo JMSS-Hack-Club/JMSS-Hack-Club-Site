@@ -1,9 +1,8 @@
 from typing import Any
 
-from flask import Blueprint, redirect, render_template, request, url_for, session
+from flask import Blueprint, redirect, render_template, request, session, url_for
 
-from ..helpers.permissions import user_has_permissions, Perms
-
+from ..helpers.permissions import Perms
 
 bp = Blueprint("/", __name__)
 
@@ -35,11 +34,11 @@ def serve_home():
 
 @bp.route("/noticeboard")
 def serve_noticeboard():
-    return _render("noticeboard", can_upload_notice=user_has_permissions(session['user']['sub'], 
-        Perms.CREATE_NOTICE | Perms.CREATE_PUBLIC_NOTICE
-        ))
+    if "user" in session:
+        return _render("noticeboard", can_upload_notice=(Perms.CREATE_NOTICE | Perms.CREATE_PUBLIC_NOTICE in session['user']['perms']))
+    return _render("noticeboard")
 
-@bp.route("/<string:page>", methods=["GET"])
+@bp.route("/page/<string:page>", methods=["GET"])
 def page_fragment(page: str, **kwargs):
     """
     returns page fragment

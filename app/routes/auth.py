@@ -43,11 +43,18 @@ def auth_callback():
     except OAuthError as e:
         return f"Login failed: {e.error}", 400
     claims = token["userinfo"]
+
+    user : User|None = User.query.filter(User.id == claims["sub"]).first()
+    permissions = Perms(0)
+    if user:
+        permissions = user.permissions
+    
     session.clear()
     session["user"] = {
         "sub": claims["sub"],
         "email":claims.get("email"),
-        "name": claims.get("name")
+        "name": claims.get("name"),
+        "perms": permissions
         }
     return redirect(url_for("test"))
 

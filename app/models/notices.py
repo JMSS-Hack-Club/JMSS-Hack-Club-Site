@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 
 from sqlalchemy import Date, Integer
 from sqlalchemy.orm import Mapped, mapped_column
@@ -16,6 +16,14 @@ class Notice(db.Model):
     content:Mapped[str] = mapped_column(default="")
 
     date:Mapped[date] = mapped_column(Date)
+
+    def __init__(self,
+                 title='Untitled Notice',
+                 content='',
+                 ) -> None:
+        self.title = title
+        self.content = content
+        self.date = datetime.now().date()
 
     def serialise(self)->dict:
         return {
