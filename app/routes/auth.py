@@ -67,3 +67,10 @@ def main_page():
 @login_required
 def test():
     return f"Hello, {escape(session['user']['name'])}!"
+
+def get_user_permissions(sub) -> list[str]:
+    return []
+
+def user_has_permissions(sub, permissions : str | list[str]) -> bool:
+
+    return False
