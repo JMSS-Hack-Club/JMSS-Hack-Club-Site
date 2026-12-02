@@ -1,23 +1,19 @@
 import os
-import secrets
 
 from authlib.integrations.flask_client import OAuth, OAuthError
-from dotenv import dotenv_values, load_dotenv
 from flask import (
     Blueprint,
-    Flask,
-    jsonify,
     redirect,
     render_template,
-    request,
     session,
     url_for,
 )
-from flask_sqlalchemy import SQLAlchemy
 from markupsafe import escape
 
 from helpers.auth import login_required
-from helpers.paths import resource_path
+from helpers.permissions import Perms
+
+from ..models import User
 
 bp = Blueprint("auth", __name__)
 
@@ -71,6 +67,8 @@ def test():
 def get_user_permissions(sub) -> list[str]:
     return []
 
-def user_has_permissions(sub, permissions : str | list[str]) -> bool:
-
-    return False
+def user_has_permissions(sub:str, permissions : Perms) -> bool:
+    user:User = User.query.filter(User.id == sub).first_or_404()
+    if not user:
+        return False
+    return permissions in user.permissions

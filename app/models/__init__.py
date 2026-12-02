@@ -5,6 +5,7 @@ from ..extensions import db
 db_logger = logging.getLogger("database")
 
 from .notices import Notice
+from .users import User
 
 
 def create_db(app):
@@ -14,5 +15,6 @@ def create_db(app):
 
 __all__ = [
     "Notice",
+    "User",
     "db",
 ]

@@ -1,6 +1,8 @@
 from enum import IntEnum, IntFlag, auto
 
-class PERMISSIONS(IntFlag):
+class Perms(IntFlag):
+    CREATE_NOTICE = auto()
+
     CLUB_MEMBER = auto()
     CLUB_LEADER = auto()
     CLUB_COLEADER = auto()
