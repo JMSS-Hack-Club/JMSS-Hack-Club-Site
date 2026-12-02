@@ -11,33 +11,26 @@ from flask import (
 from markupsafe import escape
 
 from app.helpers.auth import login_required
-from app.helpers.permissions import Perms, Group
+from app.helpers.permissions import Group, Perms
+
+from ..extensions import oauth
 
 from ..models import User
 
 bp = Blueprint("auth", __name__)
 
-oauth = OAuth()
-oauth.register(
-    name="jmsshc",
-    client_id=os.getenv("OIDC_CLIENT_ID"),
-    client_secret=os.getenv("OIDC_CLIENT_SECRET"),
-    server_metadata_url=os.getenv("OIDC_ISSUER","https://auth.hackclub.com") + "/.well-known/openid-configuration",
-    client_kwargs={
-        "scope":"openid profile email name verification_status slack_id"
-    }
-)
+
 
 base_permission = Perms(0)
 
 
 @bp.route("/login")
 def login():
-    redirect_uri = url_for("auth_callback", _external=True)
+    redirect_uri = url_for("auth.callback", _external=True)
     return oauth.jmsshc.authorize_redirect(redirect_uri)
 
 @bp.route("/callback")
-def auth_callback():
+def callback():
     try:
         token = oauth.jmsshc.authorize_access_token()
     except OAuthError as e:
@@ -56,7 +49,7 @@ def auth_callback():
         "name": claims.get("name"),
         "perms": permissions
         }
-    return redirect(url_for("test"))
+    return redirect(url_for("auth.test"))
 
 @bp.route("/logout")
 @login_required

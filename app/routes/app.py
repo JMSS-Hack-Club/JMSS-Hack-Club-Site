@@ -38,6 +38,14 @@ def serve_noticeboard():
         return _render("noticeboard", can_upload_notice=(Perms.CREATE_NOTICE | Perms.CREATE_PUBLIC_NOTICE in session['user']['perms']))
     return _render("noticeboard")
 
+@bp.route("/ships")
+def serve_ships():
+    return _render("ships")
+
+@bp.route("/route")
+def server_rules():
+    return _render("rules")
+
 @bp.route("/page/<string:page>", methods=["GET"])
 def page_fragment(page: str, **kwargs):
     """

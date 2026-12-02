@@ -7,9 +7,11 @@ from flask_migrate import Migrate
 from app.helpers.paths import resource_path
 
 from .routes import register_routes
-from .extensions import db
+from .extensions import db, oauth
 
 from pathlib import Path
+
+import os
 
 def create_app():
     load_dotenv()
@@ -35,6 +37,17 @@ def create_app():
     
     db.init_app(app)
     Migrate(app,db)
+
+    oauth.init_app(app)
+    oauth.register(
+        name="jmsshc",
+        client_id=os.getenv("OIDC_CLIENT_ID"),
+        client_secret=os.getenv("OIDC_CLIENT_SECRET"),
+        server_metadata_url=os.getenv("OIDC_ISSUER","https://auth.hackclub.com") + "/.well-known/openid-configuration",
+        client_kwargs={
+            "scope":"openid profile email name verification_status slack_id"
+        }
+    )
 
     from .models import create_db
     create_db(app)

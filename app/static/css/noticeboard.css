@@ -3,3 +3,13 @@ section#noticeboard #board .notice {
     margin: 20px;
     padding: 20px;
 }
+
+section#noticeboard #board .notice .date {
+    color: var(--hc-muted);
+    font-size: 0.9rem;
+}
+
+section#noticeboard #board .notice .text {
+    color: var(--text-normal);
+    font-size: 1.1rem;
+}

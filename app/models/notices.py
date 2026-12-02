@@ -30,5 +30,5 @@ class Notice(db.Model):
             "id": self.id,
             "title":self.title,
             "content":self.content,
-            "date":self.date
+            "date":self.date.isoformat()
         }

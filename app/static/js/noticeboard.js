@@ -24,6 +24,7 @@ $(async function() {
 
         n.innerHTML = `
             <header>${notice['title']}</header>
+            <div class="date">${notice['date']}<div>
             <div class="text">${marked.parse(notice['content'])}</div
         `
 

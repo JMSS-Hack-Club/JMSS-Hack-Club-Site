@@ -13,6 +13,7 @@ bp = Blueprint("api", __name__)
 @bp.route("/notices", methods=["GET"])
 def fetch_notices():
     notices = Notice.query.all()
+    notices.reverse()
 
     return jsonify({"notices": [n.serialise() for n in notices]})
 
