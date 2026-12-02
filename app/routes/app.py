@@ -1,6 +1,6 @@
 from typing import Any
 
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, redirect, render_template, request, url_for
 
 bp = Blueprint("/", __name__)
 

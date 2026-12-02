@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-import uuid
-from datetime import date, datetime, time
+from datetime import date
 
-from sqlalchemy import JSON, Date, ForeignKey, Integer, Uuid
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import Date, Integer
+from sqlalchemy.orm import Mapped, mapped_column
 
 from . import db
+
 
 class Notice(db.Model):
     __tablename__ = "notices"

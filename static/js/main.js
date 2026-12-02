@@ -18,8 +18,6 @@ $(function() {
         { threshold: [1] }
     );
     observer.observe(navbar);
-
-
     document.getElementById('footer-year').textContent = (new Date()).getFullYear()
 })
 

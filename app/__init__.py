@@ -1,13 +1,8 @@
-import os
 import secrets
 
-from authlib.integrations.flask_client import OAuth, OAuthError
-from dotenv import dotenv_values, load_dotenv
-from flask import Flask, jsonify, redirect, render_template, request, session, url_for
-from flask_sqlalchemy import SQLAlchemy
-from markupsafe import escape
+from dotenv import load_dotenv
+from flask import Flask
 
-from helpers.auth import login_required
 from helpers.paths import resource_path
 
 from .routes import register_routes
