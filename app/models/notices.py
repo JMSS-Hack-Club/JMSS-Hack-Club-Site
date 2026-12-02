@@ -10,9 +10,17 @@ from . import db
 
 class Notice(db.Model):
     __tablename__ = "notices"
-    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    id: Mapped[Integer] = mapped_column(Integer, primary_key=True, autoincrement=True)
 
     title:Mapped[str] = mapped_column(nullable=False, default="Notice")
-    data:Mapped[str] = mapped_column(default="")
+    content:Mapped[str] = mapped_column(default="")
 
     date:Mapped[date] = mapped_column(Date)
+
+    def serialise(self)->dict:
+        return {
+            "id": self.id,
+            "title":self.title,
+            "content":self.content,
+            "date":self.date
+        }

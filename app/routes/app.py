@@ -1,4 +1,3 @@
-import logging
 from typing import Any
 
 from flask import Blueprint, render_template, request, redirect, url_for
