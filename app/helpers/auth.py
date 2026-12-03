@@ -1,4 +1,5 @@
-import functools, random
+import functools
+import random
 
 from flask import redirect, session, url_for
 

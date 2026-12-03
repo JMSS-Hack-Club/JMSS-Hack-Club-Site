@@ -1,15 +1,12 @@
 
-from flask import Blueprint, jsonify, request,session
-
-from ..models import Notice, User
+from flask import Blueprint, jsonify, request, session
+from sqlalchemy.exc import SQLAlchemyError
 
 from ..extensions import db
-
-from ..helpers.server import _json_success, _json_error
-from ..helpers.permissions import Perms, get_user_perms
 from ..helpers.auth import login_required
-
-from sqlalchemy.exc import SQLAlchemyError
+from ..helpers.permissions import Perms, get_user_perms
+from ..helpers.server import _json_error, _json_success
+from ..models import Notice
 
 bp = Blueprint("api", __name__)
 
@@ -45,7 +42,7 @@ def create_notice():
         db.session.add(notice)
         db.session.commit()
         return _json_success(notice.serialise(), 201)
-    except Exception:
+    except SQLAlchemyError:
         db.session.rollback()
         return _json_error("Database error while creating notice", 500)
 

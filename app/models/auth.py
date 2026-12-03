@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from sqlalchemy import Integer, UUID
-from sqlalchemy.orm import Mapped, mapped_column
-
 import uuid
 
-from ..helpers.permissions import Perms
+from sqlalchemy import UUID
+from sqlalchemy.orm import Mapped, mapped_column
+
 from ..helpers.auth import generate_auth_code
 from . import db
 

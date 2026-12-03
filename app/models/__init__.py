@@ -1,8 +1,7 @@
 from ..extensions import db
-
+from .auth import AuthCode
 from .notices import Notice
 from .users import User
-from .auth import AuthCode
 
 
 def create_db(app):

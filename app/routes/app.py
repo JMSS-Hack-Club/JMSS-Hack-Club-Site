@@ -4,8 +4,6 @@ from flask import Blueprint, redirect, render_template, request, session, url_fo
 
 from ..helpers.permissions import Perms, get_user_perms
 
-from ..models import User
-
 bp = Blueprint("/", __name__)
 
 ALLOWED_PAGES = ['home','noticeboard','ships','rules','login']

@@ -1,24 +1,14 @@
-import os
 
-from authlib.integrations.flask_client import OAuth, OAuthError
-from flask import (
-    Blueprint,
-    redirect,
-    render_template,
-    session,
-    url_for,
-    request
-)
+from authlib.integrations.flask_client import OAuthError
+from flask import Blueprint, redirect, request, session, url_for
 from markupsafe import escape
 
 from app.helpers.auth import login_required
 from app.helpers.permissions import Group, Perms
 
-from ..extensions import oauth, db
-
-from ..models import User, AuthCode
-
+from ..extensions import db, oauth
 from ..helpers.server import _json_error, _json_success
+from ..models import AuthCode, User
 
 bp = Blueprint("auth", __name__)
 
@@ -52,12 +42,10 @@ def callback():
         "name": claims.get("name"),
         }
 
-    if "user" in session:
-        user = User.query.filter(User.id == session["user"]["sub"]).first()
-        if not user:
-            user = User(sub=session["user"]["sub"], permissions=Perms(Group.CLUB_MEMBER))
-            db.session.add(user)
-            db.session.commit()
+    if not user:
+        user = User(sub=session["user"]["sub"], permissions=Perms(Group.CLUB_MEMBER))
+        db.session.add(user)
+        db.session.commit()
     return redirect(url_for("/.serve_home"))
 
 @bp.route("/vcc")

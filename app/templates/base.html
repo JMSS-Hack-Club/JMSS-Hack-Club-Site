@@ -1,89 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JMSS Hack Club</title>
-    <link rel="icon" href="{{url_for('static',filename='assets/jmss-hc-logo-64x64.png')}}"/>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>JMSS Hack Club</title>
+        <link
+            rel="icon"
+            href="{{url_for('static',filename='assets/jmss-hc-logo-64x64.png')}}"
+        />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,100..900;1,100..900&family=Bree+Serif&family=Electrolize&family=Lilita+One&family=Lora:ital,wght@0,400..700;1,400..700&family=Oxygen+Mono&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,100..900;1,100..900&family=Bree+Serif&family=Electrolize&family=Lilita+One&family=Lora:ital,wght@0,400..700;1,400..700&family=Oxygen+Mono&family=Oxygen:wght@300;400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='css/main.css') }}"
+        />
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
-    <script src="https://kit.fontawesome.com/ad93419118.js" crossorigin="anonymous"></script>
-    <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"
-        integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"
-    ></script>
-</head>
-<body>
-    <nav id="navbar">
-        <div id="logo"></div>
-        <div id="title" class="nav-btn" data-page="home">JMSS Hack Club</div>
-        <div id="buttons">
-            <ul>
-                {% if "user" in session%}
-                <li><a>Club</a>
-                    <ul>
-                        <li><a class="nav-btn" data-page="toolbox">Toolbox</a></li>
-                        <li><a class="nav-btn" data-page="profile">Profile</a></li>
-                        <li><a class="nav-btn" data-page="admin">Admin</a></li>
-                    </ul>
-                </li>
-                {% endif %}
-                <li><a class="nav-btn" data-page="noticeboard">Noticeboard</a></li>
-                <li><a class="nav-btn" data-page="ships">Ships</a></li>
-                <li><a class="nav-btn" data-page="rules">Rules</a></li>
-                {% if "user" not in session%}
+        <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+        <script
+            src="https://kit.fontawesome.com/ad93419118.js"
+            crossorigin="anonymous"
+        ></script>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"
+            integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        ></script>
+    </head>
+    <body>
+        <nav id="navbar">
+            <div id="logo"></div>
+            <div id="title" class="nav-btn" data-page="home">
+                JMSS Hack Club
+            </div>
+            <div id="buttons">
+                <ul>
+                    {% if "user" in session%}
+                    <li>
+                        <a>Club</a>
+                        <ul>
+                            <li>
+                                <a class="nav-btn" data-page="toolbox"
+                                    >Toolbox</a
+                                >
+                            </li>
+                            <li>
+                                <a class="nav-btn" data-page="profile"
+                                    >Profile</a
+                                >
+                            </li>
+                            <li>
+                                <a class="nav-btn" data-page="admin">Admin</a>
+                            </li>
+                        </ul>
+                    </li>
+                    {% endif %}
+                    <li>
+                        <a class="nav-btn" data-page="noticeboard"
+                            >Noticeboard</a
+                        >
+                    </li>
+                    <li><a class="nav-btn" data-page="ships">Ships</a></li>
+                    <li><a class="nav-btn" data-page="rules">Rules</a></li>
+                    {% if "user" not in session%}
                     <li><a class="nav-btn" data-page="login">Log In</a></li>
-                {% endif %}
-            </ul>
+                    {% endif %}
+                </ul>
+            </div>
+        </nav>
+        <div id="message-banner">
+            Next meeting on &lt;TBD> at the &lt;TBD> bridge space!
+            <button
+                type="button"
+                onclick="this.parentElement.style.visibility = 'hidden'"
+            >
+                X
+            </button>
         </div>
-    </nav>
-    <div id="message-banner">
-        Next meeting on &lt;TBD> at the &lt;TBD> bridge space!
-        <button type="button" onclick="this.parentElement.style.visibility = 'hidden'">X</button>
-    </div>
 
-    <div id="content">{% include page ~ ".html" %}</div>
+        <div id="content">{% include page ~ ".html" %}</div>
 
-
-    <footer class="site-footer">
-        <div class="container">
-            <div id="about">
-                <span>About</span>
-                <p>
-                    The official site for the JMSS Hack Club.
-                </p>
+        <footer class="site-footer">
+            <div class="container">
+                <div id="about">
+                    <span>About</span>
+                    <p>The official site for the JMSS Hack Club.</p>
+                </div>
             </div>
-        </div>
-        <div class="container">
-            <div class="row">
-            <div class="col-md-8 col-sm-6 col-xs-12">
-                <p class="copyright-text">
-                    Copyright &copy; 2026-<span id="footer-year">Present</span> <br>
-                    All Rights Reserved by the <a href="#" class="gradient-text jmsshc">JMSS Hack Club</a>.
-                </p>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-8 col-sm-6 col-xs-12">
+                        <p class="copyright-text">
+                            Copyright &copy; 2026-<span id="footer-year"
+                                >Present</span
+                            >
+                            <br />
+                            All Rights Reserved by the
+                            <a href="#" class="gradient-text jmsshc"
+                                >JMSS Hack Club</a
+                            >.
+                        </p>
+                    </div>
+
+                    <div class="social-icons">
+                        <a class="" href="#"><i class="fa fa-youtube"></i></a>
+                        <a class="" href="#"><i class="fa fa-globe"></i></a>
+                        <a class="" href="#"><i class="fa fa-instagram"></i></a>
+                    </div>
+                </div>
             </div>
+        </footer>
 
-            <div class="social-icons">
-                <a class="" href="#"><i class="fa fa-youtube"></i></a>
-                <a class="" href="#"><i class="fa fa-globe"></i></a>
-                <a class="" href="#"><i class="fa fa-instagram"></i></a>
-            </div>
-            </div>
-        </div>
-    </footer>
-
-
-    <script src="{{url_for('static',filename='js/main.js')}}"></script>
-    <script src="{{url_for('static',filename='js/router.js')}}"></script>
-
-
-
-</body>
+        <script src="{{url_for('static',filename='js/main.js')}}"></script>
+        <script src="{{url_for('static',filename='js/router.js')}}"></script>
+    </body>
 </html>
