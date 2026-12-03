@@ -1,41 +1,18 @@
 <section id="ships">
     <header>Login</header>
     <div class="seperator coloured"></div>
-    <style>
-
-    </style>
+    <style></style>
     <div class="content">
         <form id="auth-code-form">
-            <input name="code" type="text" maxlength="13" placeholder="XXXX-XXX-XXXX" pattern="[A-Z0-9]{4}-[A-Z0-9]{3}-[A-Z0-9]{4}">
-            <button type="submit">Submit</button>
+            <input
+                name="code"
+                type="text"
+                maxlength="13"
+                placeholder="XXXX-XXX-XXXX"
+                pattern="[A-Z0-9]{4}-[A-Z0-9]{3}-[A-Z0-9]{4}"
+            />
+            <button id="auth-submit" type="submit">Submit</button>
         </form>
     </div>
-
-    <script>
-        $(function(){
-            document.getElementById('auth-code-form').addEventListener('onsubmit',async (e)=>{
-                e.preventDefault()
-                const formData = new FormData(this)
-                var object = {};
-                formData.forEach((value, key) => {
-                    object[key] = value;
-                });
-                const response = await fetch('/auth/vcc',
-                    {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(object)
-                    }
-
-                )
-
-                if (!response.ok) {
-                    throw new Error(`${response.status} : ${response.statusText}`)
-                }
-            })
-        })
-    </script>
 
 </section>

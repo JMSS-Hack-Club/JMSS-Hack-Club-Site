@@ -43,7 +43,7 @@ def callback():
     claims = token["userinfo"]
 
     user : User|None = User.query.filter(User.id == claims["sub"]).first()
-    if not user and not session['user_currently_authorised']:
+    if not user and not session['user_authorised_to_login']:
             return _json_error("Not allowed.", 403)
     session.clear()
     session["user"] = {
@@ -62,8 +62,7 @@ def callback():
 
 @bp.route("/vcc")
 def verify_club_code():
-    data = request.get_json()
-    user_code = data.get('code')
+    user_code = request.args.get('auth_code')
     if not user_code:
         return _json_error('Invalid Code', 403)
 

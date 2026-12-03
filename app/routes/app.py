@@ -57,7 +57,11 @@ def serve_workshop():
 
 @bp.route("/login")
 def serve_login():
+    auth_code = request.args.get('code')
+    if auth_code:
+        return redirect(url_for("auth.verify_club_code", auth_code=auth_code))
     return _render("login")
+    
 
 @bp.route("/page/<string:page>", methods=["GET"])
 def page_fragment(page: str, **kwargs):
