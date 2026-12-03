@@ -29,6 +29,8 @@ base_permission = Perms(0)
 
 @bp.route("/login")
 def login():
+    if not session['user_authorised_to_login']:
+        return _json_error("User not authorised", 403)
     redirect_uri = url_for("auth.callback", _external=True)
     return oauth.jmsshc.authorize_redirect(redirect_uri)
 
@@ -53,14 +55,9 @@ def callback():
     if "user" in session:
         user = User.query.filter(User.id == session["user"]["sub"]).first()
         if not user:
-            user = User(sub=session["user"]["sub"])
+            user = User(sub=session["user"]["sub"], permissions=Perms(Group.CLUB_MEMBER))
             db.session.add(user)
-        user.permissions = Perms(Group.CLUB_MEMBER)
-        # return _json_error(f'User <{session['user']['sub']}> already exists')
-        db.session.commit()
-        session["user"]["perms"] = user.permissions
-    else:
-        return _json_error('You are not authorised to add a user', 403)
+            db.session.commit()
     return redirect(url_for("/.serve_home"))
 
 @bp.route("/vcc")
@@ -76,12 +73,17 @@ def verify_club_code():
         return _json_error('Invalid Code', 403)
 
     session['user_member_code'] = user_code
-    session['user_currently_authorised'] = True
+    session['user_authorised_to_login'] = True
     return redirect(url_for("auth.login"))
 
-@bp.route("/ccc")
+@bp.route("/ccc", methods=['POST'])
 def create_club_code():
-    
+    auth_code = AuthCode()
+
+    db.session.add(auth_code)
+    db.session.commit()
+
+    return _json_success({'auth_code':auth_code.serialise()})
 
 @bp.route("/logout")
 @login_required

@@ -6,6 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 import uuid
 
 from ..helpers.permissions import Perms
+from ..helpers.auth import generate_auth_code
 from . import db
 
 
@@ -18,4 +19,12 @@ class AuthCode(db.Model):
 
     def __init__(self):
 
-        self.code = ''
+        self.code = generate_auth_code()
+        self.valid = True
+
+    def serialise(self)->dict:
+        return {
+            'id':self.id,
+            'code':self.code,
+            'valid':self.valid
+        }

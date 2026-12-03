@@ -79,17 +79,3 @@ def delete_notice():
     return _json_success({'message':f'Successfully deleted notice {data.get('id')}'})
 
 
-@bp.route("/users", methods=['POST'])
-def add_user():
-    data = request.get_json()
-    if "user" in session:
-        user = User.query.filter(User.id == session["user"]["sub"]).first()
-        if not user:
-            user = User(sub=session["user"]["sub"])
-            db.session.add(user)
-        user.permissions = data.get('perms')
-        # return _json_error(f'User <{session['user']['sub']}> already exists')
-        db.session.commit()
-        session["user"]["perms"] = user.permissions
-        return _json_success({'user':user.serialise()})
-    return _json_error('You are not authorised to add a user', 403)

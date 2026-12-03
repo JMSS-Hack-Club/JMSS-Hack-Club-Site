@@ -8,7 +8,7 @@ from ..models import User
 
 bp = Blueprint("/", __name__)
 
-ALLOWED_PAGES = ['home','noticeboard','ships','rules']
+ALLOWED_PAGES = ['home','noticeboard','ships','rules','login']
 
 def _is_ajax():
     """
@@ -54,6 +54,10 @@ def serve_rules():
 @bp.route("/workshop")
 def serve_workshop():
     return _render("workshop")
+
+@bp.route("/login")
+def serve_login():
+    return _render("login")
 
 @bp.route("/page/<string:page>", methods=["GET"])
 def page_fragment(page: str, **kwargs):
