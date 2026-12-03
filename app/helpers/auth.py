@@ -1,4 +1,4 @@
-import functools
+import functools, random
 
 from flask import redirect, session, url_for
 
@@ -11,3 +11,21 @@ def login_required(view):
         return view(*args, **kwargs)
     return wrapped
 
+def generate_auth_code()->str:
+    charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
+    code = ""
+    
+    for c in random.choices(charset,k=4):
+        code += c
+
+    code += "-"
+
+    for c in random.choices(charset,k=3):
+        code += c
+
+    code += "-"
+
+    for c in random.choices(charset,k=4):
+        code += c
+
+    return code
