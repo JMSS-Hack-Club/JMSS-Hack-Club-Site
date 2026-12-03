@@ -1,11 +1,41 @@
 <section id="ships">
     <header>Login</header>
     <div class="seperator coloured"></div>
-    <div class="content">
-        <span style="font-size: 2rem;">Looks like there aren't any ships yet :&lt;</span>
-    </div>
-
     <style>
 
     </style>
+    <div class="content">
+        <form>
+            <input name="code" type="text" maxlength="13" placeholder="XXXX-XXX-XXXX" pattern="[A-Z0-9]{4}-[A-Z0-9]{3}-[A-Z0-9]{4}">
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        $(function(){
+            $('form').on('submit',async (e)=>{
+                e.preventDefault()
+                const formData = new FormData(this)
+                var object = {};
+                formData.forEach((value, key) => {
+                    object[key] = value;
+                });
+                const response = await fetch('/auth/vcc',
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(object)
+                    }
+
+                )
+
+                if (!response.ok) {
+                    throw new Error(`${response.status} : ${response.statusText}`)
+                }
+            })
+        })
+    </script>
+
 </section>

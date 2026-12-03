@@ -79,6 +79,9 @@ def verify_club_code():
     session['user_currently_authorised'] = True
     return redirect(url_for("auth.login"))
 
+@bp.route("/ccc")
+def create_club_code():
+    
 
 @bp.route("/logout")
 @login_required
