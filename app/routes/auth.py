@@ -29,7 +29,7 @@ base_permission = Perms(0)
 
 @bp.route("/login")
 def login():
-    if not session['user_authorised_to_login']:
+    if not session.get('user_authorised_to_login', False):
         return _json_error("User not authorised", 403)
     redirect_uri = url_for("auth.callback", _external=True)
     return oauth.jmsshc.authorize_redirect(redirect_uri)
@@ -43,7 +43,7 @@ def callback():
     claims = token["userinfo"]
 
     user : User|None = User.query.filter(User.id == claims["sub"]).first()
-    if not user and not session['user_authorised_to_login']:
+    if not user and not session.get('user_authorised_to_login', False):
             return _json_error("Not allowed.", 403)
     session.clear()
     session["user"] = {
