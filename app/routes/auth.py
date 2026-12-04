@@ -46,7 +46,7 @@ def callback():
         }
 
     if not user:
-        user = User(sub=session["user"]["sub"], permissions=Perms(Group.CLUB_MEMBER))
+        user = User(sub=session["user"]["sub"], permissions=Perms(session.get('USER_GROUP',Group.CLUB_MEMBER)))
         db.session.add(user)
         db.session.commit()
     return redirect(url_for("/.serve_home"))
@@ -63,6 +63,7 @@ def verify_club_code():
 
     if user_code == os.getenv('CLUB_CODE_OVERRIDE'):
         session['user_authorised_to_login'] = True
+        session['user_group'] = Group.CLUB_LEADER
         return redirect(url_for("auth.login"))
 
     auth_code = AuthCode.query.filter(AuthCode.code==user_code, AuthCode.valid == True).first()
@@ -72,6 +73,7 @@ def verify_club_code():
 
     session['user_member_code'] = user_code
     session['user_authorised_to_login'] = True
+    session['user_group'] = Group.CLUB_MEMBER
     return redirect(url_for("auth.login"))
 
 @bp.route("/ccc", methods=['POST'])
