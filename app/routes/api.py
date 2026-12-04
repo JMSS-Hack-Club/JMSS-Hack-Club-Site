@@ -82,6 +82,17 @@ def get_equipment():
 
     return _json_success({'equipment':[e.serialise() for e in equipment]})
 
+@bp.route("/workshop/equipment", methods=["POST"])
+# @login_required
+def create_equipment():
+    data = request.get_json()
+    equipment = Equipment(name=data.get('name','Unnamed Equipment'), cost=data.get('cost', 1000),description=data.get('description',''))
+    db.session.add(equipment)
+    db.session.commit()
+
+    return _json_success({'equipment':equipment.serialise()})
+
+
 # @bp.route("/scuta", methods=["POST"])
 # def set_current_user_to_admin():
 #     from ..models import User

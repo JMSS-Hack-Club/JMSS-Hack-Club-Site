@@ -1,5 +1,5 @@
 async function buildToolbox() {
-    const response = await fetch('{{url_for("api.get_equipment")}}',
+    const response = await fetch('/api/workshop/equipment',
         {
             method: 'GET'
         }
@@ -23,7 +23,7 @@ async function buildToolbox() {
 
         ec.innerHTML = `
             <header>${equipment['name']}</header>
-            <div class="cost">${equipment['cost']}<div>
+            <div class="cost">Cost : ${equipment['cost']}<div>
             <div class="description">${marked.parse(equipment['description'])}</div
         `
 
@@ -31,6 +31,7 @@ async function buildToolbox() {
     }
 }
 
-(async ()=>{
+$(()=>{
+    console.log('Workshop loaded')
     buildToolbox()
 })

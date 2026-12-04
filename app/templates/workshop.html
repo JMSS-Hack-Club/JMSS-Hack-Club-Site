@@ -1,20 +1,21 @@
-<section id="workshop">
-    <style>
-        #toolbox-container {
-            position: relative;
-            margin-top: 20px;
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-        }
+<style>
+    #toolbox-container {
+        position: relative;
+        margin-top: 20px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
 
-        .equipment-card {
-            width: 100%;
-            aspect-ratio: 1;
-            background-color: var(--background-dim);
-            border-radius: 5px;
-        }
-    </style>
+    .equipment-card {
+        width: 100%;
+        aspect-ratio: 1;
+        background-color: var(--background-dim);
+        border-radius: 5px;
+        padding: 20px;
+    }
+</style>
+<section id="workshop">
     
     <header>Workshop</header>
     <div class="seperator coloured"></div>
@@ -23,5 +24,5 @@
     <div id="toolbox-container">
     </div>
 
-    <script src="{{url_for('static', filename="js/workshop.js")}}"></script>
 </section>
+<script src="{{url_for('static', filename="js/workshop.js")}}"></script>

@@ -31,4 +31,5 @@ class Equipment(db.Model):
             "id": self.id,
             "name": self.name,
             "description":self.description,
+            "cost":self.cost,
         }
