@@ -56,7 +56,7 @@ def verify_club_code():
     user_code = request.args.get('auth_code')
     if not user_code:
         return _json_error('Invalid Code. ACN', 403)
-
+    user_code = user_code.upper()
     regex= re.compile('([A-Z0-9]{4}-[A-Z0-9]{3}-[A-Z0-9]{4}|[a-z0-9]{64})')
     if not regex.fullmatch(user_code):
         return _json_error('Invalid Code. RMF', 403)

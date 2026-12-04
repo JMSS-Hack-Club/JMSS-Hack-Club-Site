@@ -1,15 +1,62 @@
 <section id="ships">
     <header>Login</header>
     <div class="seperator coloured"></div>
-    <style></style>
-    <div class="content">
+    <style>
+        form {
+            width: 100%;
+            /* display: grid;
+            align-content: center;
+            justify-content: center; */
+            font-family: 'Iosevka Charon Mono';
+        }
+        input {
+            /* font-family: 'Iosevka Charon Mono'; */
+            text-transform: uppercase;
+            font-size: 2rem;
+
+            display: grid;
+            align-content: center;
+            justify-content: center;
+            background: var(--background-dim);
+            border-radius: 5px;
+            border: 2px solid var(--hc-purple);
+            color: var(--text-bright);
+        }
+
+        #auth-code-form button {
+            width: 100%;
+            position: relative;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: var(--hc-green);
+            border-radius: 5px;
+            border: 2px solid white;
+            font-weight: bolder;
+        }
+
+        #section-content {
+            display: grid;
+            align-content: center;
+            justify-content: center;
+        }
+
+        #auth-code-form #instructions {
+            font-family: 'Iosevka Charon Mono';
+            margin-bottom: 10px;
+        }
+    </style>
+    <div id="section-content">
         <form id="auth-code-form">
+            <div id="instructions">
+                Enter the code given by your club leader.
+            </div>
             <input
                 name="code"
                 type="text"
                 placeholder="XXXX-XXX-XXXX"
+                size="13"
             />
-            <button id="auth-submit" type="submit">Submit</button>
+            <button id="auth-submit" type="submit">Confirm</button>
         </form>
     </div>
 </section>
