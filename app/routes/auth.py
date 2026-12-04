@@ -69,7 +69,7 @@ def verify_club_code():
         if not cco_code:
             return _json_error('Invalid Code. ACS', 403)
         if not cco_code.valid:
-            return _json_error('Invalid Code. ACS', 403)
+            return _json_error('Invalid Code. ACI', 403)
         session['user_authorised_to_login'] = True
         session['user_group'] = Group.CLUB_LEADER
         db.session.add(
