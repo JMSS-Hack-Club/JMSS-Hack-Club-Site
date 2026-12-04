@@ -18,12 +18,14 @@ class Equipment(db.Model):
 
     available: Mapped[bool] = mapped_column(Boolean, default=True)
 
+    cover_image: Mapped[str] = mapped_column(nullable=False)
 
-    def __init__(self, name:str, cost:int, description="", available=True):
+    def __init__(self, name:str, cost:int, cover_image:str, description="", available=True):
         self.name = name
         self.description = description
         self.cost = cost
         self.available = available
+        self.cover_image = cover_image
 
 
     def serialise(self)->dict:
@@ -32,4 +34,5 @@ class Equipment(db.Model):
             "name": self.name,
             "description":self.description,
             "cost":self.cost,
+            "cover_image":self.cover_image
         }

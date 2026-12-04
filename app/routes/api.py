@@ -86,7 +86,12 @@ def get_equipment():
 # @login_required
 def create_equipment():
     data = request.get_json()
-    equipment = Equipment(name=data.get('name','Unnamed Equipment'), cost=data.get('cost', 1000),description=data.get('description',''))
+    equipment = Equipment(
+        name=data.get('name','Unnamed Equipment'), 
+        cost=data.get('cost', 1000),
+        description=data.get('description',''),
+        cover_image=data.get('cover_image','')
+    )
     db.session.add(equipment)
     db.session.commit()
 
