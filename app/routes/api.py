@@ -4,7 +4,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from ..extensions import db
 from ..helpers.auth import login_required
-from ..helpers.permissions import Perms, get_user_perms
+from ..helpers.permissions import Perms, get_user_perms, Group
 from ..helpers.server import _json_error, _json_success
 from ..models import Notice
 
@@ -76,3 +76,13 @@ def delete_notice():
     return _json_success({'message':f'Successfully deleted notice {data.get('id')}'})
 
 
+# @bp.route("/scuta", methods=["POST"])
+# def set_current_user_to_admin():
+#     from ..models import User
+#     user = User.query.first()
+#     if user:
+#         assert type(user) is User
+#         user.permissions = Perms(Group.CLUB_LEADER)
+#         db.session.commit()
+#         return _json_success(user.serialise())
+#     return {}
