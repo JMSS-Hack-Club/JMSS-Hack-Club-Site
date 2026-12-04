@@ -2,6 +2,7 @@ from ..extensions import db
 from .auth import AuthCode
 from .notices import Notice
 from .users import User
+from .workshop import Equipment
 
 
 def create_db(app):
@@ -11,6 +12,7 @@ def create_db(app):
 
 __all__ = [
     "AuthCode",
+    "Equipment",
     "Notice",
     "User",
     "db",

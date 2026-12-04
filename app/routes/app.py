@@ -6,7 +6,7 @@ from ..helpers.permissions import Perms, get_user_perms
 
 bp = Blueprint("/", __name__)
 
-ALLOWED_PAGES = ['home','noticeboard','ships','rules','login','profile']
+ALLOWED_PAGES = ['home','noticeboard','ships','rules','login','profile','workshop']
 
 def _is_ajax():
     """

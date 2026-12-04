@@ -6,10 +6,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from ..helpers.permissions import Perms
 from . import db
 
-burrowed_equipment = db.Table('burrowed_equipment',
-                    db.Column('equipment_id', db.Integer, db.ForeignKey('equipment.id')),
-                    db.Column('user_id', db.Integer, db.ForeignKey('user.id'))
-                    )
 
 
 class User(db.Model):
@@ -29,7 +25,7 @@ class User(db.Model):
 
     burrowed_equipment = db.relationship('Equipment', backref='current_user')
 
-    def __init__(self, sub:str, permissions:Perms|None = None, workshop_credits=0):
+    def __init__(self, sub:str, permissions:Perms|None = None, workshop_credits=5):
         if not permissions:
             permissions = Perms(0)
         self.permissions = permissions
