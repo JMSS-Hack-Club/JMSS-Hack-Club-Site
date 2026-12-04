@@ -6,7 +6,7 @@ from ..helpers.permissions import Perms, get_user_perms
 
 bp = Blueprint("/", __name__)
 
-ALLOWED_PAGES = ['home','noticeboard','ships','rules','login']
+ALLOWED_PAGES = ['home','noticeboard','ships','rules','login','profile']
 
 def _is_ajax():
     """
@@ -59,7 +59,10 @@ def serve_login():
     if auth_code:
         return redirect(url_for("auth.verify_club_code", auth_code=auth_code))
     return _render("login")
-    
+
+@bp.route("/profile")
+def serve_profile():
+    return _render("profile")
 
 @bp.route("/page/<string:page>", methods=["GET"])
 def page_fragment(page: str, **kwargs):

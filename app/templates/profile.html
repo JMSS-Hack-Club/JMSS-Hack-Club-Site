@@ -1,0 +1,29 @@
+<section id="profile">
+    <header>Profile</header>
+    <div class="seperator coloured"></div>
+    <style>
+        #logout-link {
+            text-decoration:none;
+            padding:0 15px;
+            height: 100%;
+            opacity: 0.7;
+            color: var(--text-bright);
+            border: none;
+            box-sizing: border-box;
+            align-content: center;
+            justify-content: center;
+            display: grid;
+            font-size: 1.6rem;
+            font-family: 'Lilita One';
+            cursor: pointer;
+            height: 2rem;
+        }
+        #logout-link:hover {
+            opacity: 1.0;
+            background-color: var(--hc-red);
+        }
+    </style>
+    <div>
+        <a id="logout-link" href="{{url_for('auth.logout')}}">Log Out</a>
+    </div>
+</section>

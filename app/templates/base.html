@@ -69,6 +69,8 @@
                     <li><a class="nav-btn" data-page="rules">Rules</a></li>
                     {% if "user" not in session%}
                     <li><a class="nav-btn" data-page="login">Log In</a></li>
+                    {% else %}
+                    <li><a class="nav-btn" data-page="profile">{{session['user']['name']}}</a></li>
                     {% endif %}
                 </ul>
             </div>

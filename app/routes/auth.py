@@ -1,4 +1,7 @@
 
+import re
+import os
+
 from authlib.integrations.flask_client import OAuthError
 from flask import Blueprint, redirect, request, session, url_for
 from markupsafe import escape
@@ -9,8 +12,6 @@ from app.helpers.permissions import Group, Perms
 from ..extensions import db, oauth
 from ..helpers.server import _json_error, _json_success
 from ..models import AuthCode, User
-
-import re
 
 bp = Blueprint("auth", __name__)
 
@@ -54,17 +55,20 @@ def callback():
 def verify_club_code():
     user_code = request.args.get('auth_code')
     if not user_code:
-        return _json_error('Invalid Code', 403)
+        return _json_error('Invalid Code. ACN', 403)
 
-    regex= re.compile(r'/([A-Z0-9]{4}-[A-Z0-9]{3}-[A-Z0-9]{4}|[a-z0-9]{32})/gm')
+    regex= re.compile('([A-Z0-9]{4}-[A-Z0-9]{3}-[A-Z0-9]{4}|[a-z0-9]{64})')
     if not regex.fullmatch(user_code):
-        return _json_error('Invalid Code', 403)
+        return _json_error('Invalid Code. RMF', 403)
 
+    if user_code == os.getenv('CLUB_CODE_OVERRIDE'):
+        session['user_authorised_to_login'] = True
+        return redirect(url_for("auth.login"))
 
     auth_code = AuthCode.query.filter(AuthCode.code==user_code, AuthCode.valid == True).first()
 
     if not auth_code:
-        return _json_error('Invalid Code', 403)
+        return _json_error('Invalid Code. ACS', 403)
 
     session['user_member_code'] = user_code
     session['user_authorised_to_login'] = True
