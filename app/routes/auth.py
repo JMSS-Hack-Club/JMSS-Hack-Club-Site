@@ -1,6 +1,6 @@
 
-import re
 import os
+import re
 
 from authlib.integrations.flask_client import OAuthError
 from flask import Blueprint, redirect, request, session, url_for
@@ -75,6 +75,7 @@ def verify_club_code():
         db.session.add(
             AuthCode(code=user_code)
         )
+        db.session.commit()
         return redirect(url_for("auth.login"))
 
     if not auth_code_valid:
