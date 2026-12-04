@@ -1,13 +1,16 @@
 <section id="workshop">
     <style>
         #toolbox-container {
+            position: relative;
+            margin-top: 20px;
             width: 100%;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
         }
 
         .equipment-card {
             width: 100%;
+            aspect-ratio: 1;
             background-color: var(--background-dim);
             border-radius: 5px;
         }
@@ -18,23 +21,7 @@
     <span style="font-size: 1rem"
         >Borrow club equipment here! You have a limited amount of credits to spend, but these are refunded when you return the equipment.</span>
     <div id="toolbox-container">
-        <div class="equipment-card">
-            <span>Equipment</span>
-        </div>
-        <div class="equipment-card">
-            <span>Equipment</span>
-        </div>
-        <div class="equipment-card">
-            <span>Equipment</span>
-        </div>
-        <div class="equipment-card">
-            <span>Equipment</span>
-        </div>
-        <div class="equipment-card">
-            <span>Equipment</span>
-        </div>
-        <div class="equipment-card">
-            <span>Equipment</span>
-        </div>
     </div>
+
+    <script src="{{url_for('static', filename="js/workshop.js")}}"></script>
 </section>

@@ -6,7 +6,7 @@ from ..extensions import db
 from ..helpers.auth import login_required
 from ..helpers.permissions import Perms, get_user_perms, Group
 from ..helpers.server import _json_error, _json_success
-from ..models import Notice
+from ..models import Notice, Equipment
 
 bp = Blueprint("api", __name__)
 
@@ -75,6 +75,12 @@ def delete_notice():
 
     return _json_success({'message':f'Successfully deleted notice {data.get('id')}'})
 
+@bp.route("/workshop/equipment", methods=["GET"])
+@login_required
+def get_equipment():
+    equipment = Equipment.query.all()
+
+    return _json_success({'equipment':[e.serialise() for e in equipment]})
 
 # @bp.route("/scuta", methods=["POST"])
 # def set_current_user_to_admin():
