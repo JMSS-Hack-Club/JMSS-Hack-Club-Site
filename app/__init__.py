@@ -11,6 +11,7 @@ from .extensions import db, oauth
 
 from pathlib import Path
 
+import jinja2
 import os
 
 def create_app():
@@ -34,6 +35,27 @@ def create_app():
         "SQLALCHEMY_DATABASE_URI",f"sqlite:///{db_file.resolve().as_posix()}"
     )
 
+    # @app.template_filter()
+    # def get_user_perms(sub):
+    #     from .helpers.permissions import get_user_perms
+    #     return get_user_perms(sub)
+
+    # @app.template_filter()
+    # def perms():
+    #     from .helpers.permissions import Perms
+    #     return Perms
+
+    # @app.template_filter()
+    # def group():
+    #     from .helpers.permissions import Group
+    #     return Group
+
+    @app.context_processor
+    def handle_context():
+        from .helpers.permissions import Group, Perms, get_user_perms
+
+
+        return {"Perms": Perms, "Group": Group, "get_user_perms": get_user_perms}
     
     db.init_app(app)
     Migrate(app,db)

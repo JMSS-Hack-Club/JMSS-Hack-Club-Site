@@ -54,9 +54,14 @@
                                     >Profile</a
                                 >
                             </li>
+                            {% if Perms.MANAGE_MEMBERS in get_user_perms(session["user"].get('sub','')) %}
                             <li>
                                 <a class="nav-btn" data-page="admin">Admin</a>
                             </li>
+                            <script>
+                                (()=>{console.log('admin mode')})
+                            </script>
+                            {% endif %}
                         </ul>
                     </li>
                     {% endif %}
