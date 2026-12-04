@@ -61,14 +61,23 @@ def verify_club_code():
     if not regex.fullmatch(user_code):
         return _json_error('Invalid Code. RMF', 403)
 
+    auth_code = AuthCode.query.filter(AuthCode.code==user_code)
+    auth_code_valid = auth_code.filter(AuthCode.valid == True).first()
+
     if user_code == os.getenv('CLUB_CODE_OVERRIDE'):
+        cco_code = auth_code.first()
+        if not cco_code:
+            return _json_error('Invalid Code. ACS', 403)
+        if not cco_code.valid:
+            return _json_error('Invalid Code. ACS', 403)
         session['user_authorised_to_login'] = True
         session['user_group'] = Group.CLUB_LEADER
+        db.session.add(
+            AuthCode(code=user_code)
+        )
         return redirect(url_for("auth.login"))
 
-    auth_code = AuthCode.query.filter(AuthCode.code==user_code, AuthCode.valid == True).first()
-
-    if not auth_code:
+    if not auth_code_valid:
         return _json_error('Invalid Code. ACS', 403)
 
     session['user_member_code'] = user_code

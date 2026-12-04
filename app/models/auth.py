@@ -16,11 +16,13 @@ class AuthCode(db.Model):
     code: Mapped[str] = mapped_column(nullable=False)
     valid: Mapped[bool] = mapped_column()
 
-    def __init__(self):
-
-        self.code = generate_auth_code()
-        self.valid = True
-
+    def __init__(self, code:str|None=None):
+        if not code:
+            self.code = generate_auth_code()
+            self.valid = True
+        else:
+            self.code = code
+            self.valid = False
     def serialise(self)->dict:
         return {
             'id':self.id,
