@@ -49,7 +49,7 @@ def callback():
         user = User(sub=session["user"]["sub"], permissions=Perms(session.get('USER_GROUP',Group.CLUB_MEMBER)))
         db.session.add(user)
         db.session.commit()
-    return redirect(url_for("/.serve_home"))
+    return redirect(url_for("/.serve_profile"))
 
 @bp.route("/vcc")
 def verify_club_code():
