@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from sqlalchemy import Integer, Boolean
+from sqlalchemy import Integer, Boolean, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 from . import db
 
@@ -14,7 +14,7 @@ class Equipment(db.Model):
 
     cost: Mapped[int] = mapped_column(nullable=False)
 
-    current_user_id = db.Column(db.Integer, db.ForeignKey('users.id'))
+    current_user_id: Mapped[int] = mapped_column(Integer, ForeignKey('users.id'))
 
     available: Mapped[bool] = mapped_column(Boolean, default=True)
 

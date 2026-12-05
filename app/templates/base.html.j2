@@ -41,29 +41,29 @@
             <div id="buttons">
                 <ul>
                     {% if "user" in session%}
-                    <li>
-                        <a>Club</a>
-                        <ul>
-                            <li>
-                                <a class="nav-btn" data-page="workshop"
-                                    >Workshop!</a
-                                >
-                            </li>
-                            <li>
-                                <a class="nav-btn" data-page="profile"
-                                    >Profile</a
-                                >
-                            </li>
-                            {% if (Perms.MANAGE_MEMBERS in get_user_perms(session["user"]["sub"])) %}
-                            <li>
-                                <a class="nav-btn" data-page="admin">Admin</a>
-                            </li>
-                            <script>
-                                (()=>{console.log('admin mode')})
-                            </script>
-                            {% endif %}
-                        </ul>
-                    </li>
+                        <li>
+                            <a>Club</a>
+                            <ul>
+                                <li>
+                                    <a class="nav-btn" data-page="workshop"
+                                        >Workshop!</a
+                                    >
+                                </li>
+                                <li>
+                                    <a class="nav-btn" data-page="profile"
+                                        >Profile</a
+                                    >
+                                </li>
+                                {% if Perms.MANAGE_MEMBERS in user_permissions() %}
+                                    <li>
+                                        <a class="nav-btn" data-page="admin">Admin</a>
+                                    </li>
+                                    <script>
+                                        (()=>{console.log('admin mode')})
+                                    </script>
+                                {% endif %}
+                            </ul>
+                        </li>
                     {% endif %}
                     <li>
                         <a class="nav-btn" data-page="noticeboard"
@@ -73,10 +73,10 @@
                     <li><a class="nav-btn" data-page="ships">Ships</a></li>
                     <li><a class="nav-btn" data-page="rules">Rules</a></li>
                     {% if "user" not in session%}
-                    <li><a class="nav-btn" data-page="login">Log In</a></li>
+                        <li><a class="nav-btn" data-page="login">Log In</a></li>
                     {% else %}
-                    <!-- TODO: Change back to {{session['user']['name']}} -->
-                    <li><a class="nav-btn" data-page="profile">Member Name</a></li>
+                        <!-- TODO: Change back to {{session['user']['name']}} -->
+                        <li><a class="nav-btn" data-page="profile">Member Name</a></li>
                     {% endif %}
                 </ul>
             </div>

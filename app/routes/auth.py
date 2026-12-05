@@ -41,7 +41,7 @@ def callback():
     session.clear()
 
     if not user:
-        user = User(sub=claims["sub"], permissions=Perms(session.get('USER_GROUP',Group.CLUB_MEMBER)))
+        user = User(sub=claims["sub"], permissions=Perms(session.get('user_group',Group.CLUB_MEMBER)))
         db.session.add(user)
         db.session.commit()
 

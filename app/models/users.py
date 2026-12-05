@@ -17,13 +17,7 @@ class User(db.Model):
 
     workshop_credits: Mapped[int] = mapped_column(Integer, default=0)
 
-    borrowed_equipment = relationship(
-        "Equipment",
-        cascade="all, delete-orphan",
-        lazy="dynamic",
-    )
-
-    burrowed_equipment = db.relationship('Equipment', backref='current_user')
+    borrowed_equipment = relationship('Equipment', backref='current_user')
 
     def __init__(self, sub:str, permissions:Perms|None = None, workshop_credits=5):
         if not permissions:
@@ -36,6 +30,6 @@ class User(db.Model):
         return {
             "id": self.id,
             "sub": self.sub,
-            "permissions":self.permissions,
+            "permissions":Perms(self.permissions),
             "workshop_credits":self.workshop_credits,
         }
