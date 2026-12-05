@@ -72,6 +72,19 @@ async function buildToolbox() {
 $(()=>{
     console.log('Workshop loaded')
     document.getElementById('search-box').value = ''
+    const placeholders = [
+        'Thingimabob', 
+        'hot stick',
+        'what was it called again...',
+        'USB',
+        'Filter by name...',
+        '4D printer',
+        'Screwdriver',
+        'Sledgehammer',
+        'welding torch'
+    ]
+
+    document.getElementById('search-box').placeholder = placeholders[Math.round(placeholders.length * Math.random())]
     document.getElementById('search-btn').onclick = buildToolbox
     buildToolbox()
 })
