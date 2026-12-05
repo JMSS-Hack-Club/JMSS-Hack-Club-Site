@@ -70,6 +70,6 @@ def page_fragment(page: str, **kwargs):
     returns page fragment
     """
     if page not in ALLOWED_PAGES:
-        return render_template("404.html", url_string=page), 404
+        return render_template("404.html.j2", url_string=page), 404
 
     return _render(page, **kwargs)
