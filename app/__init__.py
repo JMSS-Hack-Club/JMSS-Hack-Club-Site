@@ -74,6 +74,4 @@ def create_app():
     create_db(app)
     register_routes(app)
 
-
-
     return app

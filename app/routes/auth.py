@@ -38,12 +38,13 @@ def callback():
     user : User|None = User.query.filter(User.id == claims["sub"]).first()
     if not user and not session.get('user_authorised_to_login', False):
             return _json_error("Not allowed.", 403)
-    session.clear()
 
     if not user:
         user = User(sub=claims["sub"], permissions=Perms(session.get('user_group',Group.CLUB_MEMBER)))
+        print('Created user with permissions ', user.permissions)
         db.session.add(user)
         db.session.commit()
+    session.clear()
 
     session["user"] = {
         "sub": claims["sub"],

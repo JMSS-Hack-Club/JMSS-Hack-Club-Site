@@ -43,6 +43,7 @@
             column-count: 2;
             margin-top: 10px;
             font-size: 1.2rem;
+            align-items: baseline;
         }
 
         .field-group input {
@@ -52,7 +53,14 @@
             font-size: 1.2rem;
         }
         .field-group label {
+            justify-self: baseline;
             font-size: 1.4rem;
+            width: max-content;
+        }
+
+        .field-group input[type="checkbox"] {
+            display: inline-block;
+            align-self: baseline;
         }
 
         .field-group textarea#content {
@@ -99,7 +107,7 @@
 
         {% if Perms.CREATE_PUBLIC_NOTICE in get_user_perms() %}
         <div class="field-group">
-            <label for="public">Public</label>
+            <label for="public">Public (non club members can see this notice)</label>
             <input id="public" name="public" type="checkbox" class="field-input">
         </div>
         {% endif %}
@@ -111,7 +119,7 @@
 
 
     <script>
-        (()=>{
+        $(()=>{
             var primed = false
             const postBtn = document.getElementById('post-button')
             let to;
@@ -161,6 +169,7 @@
                     buildBoard()
                 }
             )
+
         })
 
     </script>
@@ -169,5 +178,5 @@
     <div id="board">
         
     </div>
-    <script src="{{url_for('static', filename="js/noticeboard.js")}}"></script>
+    <script src="{{ url_for('static', filename='js/noticeboard.js') }}"></script>
 </section>
