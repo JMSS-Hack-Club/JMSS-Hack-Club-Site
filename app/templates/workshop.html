@@ -111,7 +111,7 @@
     <div style="font-size: 1rem; margin-bottom: 20px;"
         >Borrow club equipment here! You have a limited amount of credits to spend, but these are refunded when you return the equipment.</div>
     <div id="workshop-toolbar">
-        <input id="search-box"> <button type="button" id="search-btn">Search</button>
+        <input id="search-box" type="text"> <button type="button" id="search-btn">Search</button>
         <div>Credits: <span id="credit-counter">{{session['user']['data'].get('workshop_credits',0)}}</span></div>
     </div>
     <div id="toolbox-container"></div>

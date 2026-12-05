@@ -1,5 +1,10 @@
 async function buildToolbox() {
-    const response = await fetch('/api/workshop/equipment',
+    const search = document.getElementById('search-box')
+
+    const query = new URLSearchParams({
+        search_query: search.value
+    });
+    const response = await fetch(`/api/workshop/equipment?${query.toString()}`,
         {
             method: 'GET'
         }
@@ -66,5 +71,7 @@ async function buildToolbox() {
 
 $(()=>{
     console.log('Workshop loaded')
+    document.getElementById('search-box').value = ''
+    document.getElementById('search-btn').onclick = buildToolbox
     buildToolbox()
 })

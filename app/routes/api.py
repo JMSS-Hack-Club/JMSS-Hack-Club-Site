@@ -80,7 +80,10 @@ def delete_notice():
 @bp.route("/workshop/equipment", methods=["GET"])
 @login_required
 def get_equipment():
-    equipment = Equipment.query.all()
+    search_query = request.args.get('search_query', '').lower()
+    equipment = Equipment.query.filter(
+        Equipment.name.contains(search_query)
+        ).order_by(Equipment.available.desc()).all()
 
     return _json_success({'equipment':[e.serialise() for e in equipment]})
 
