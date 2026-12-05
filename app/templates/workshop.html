@@ -22,6 +22,11 @@
         row-gap: 20px;
     }
 
+    .equipment-card.unavailable {
+        pointer-events: none;
+        filter: brightness(0.8);
+    }
+
     .equipment-card:hover {
         filter: brightness(1.2);
     }
@@ -43,9 +48,10 @@
         float:left;
         margin:0;
         padding:0;
-        border: 2px solid var(--hc-purple);
-        padding: 5px 8px;
+        border: 1.5px solid var(--hc-purple);
+        padding: 3px 6px;
         border-radius: 10px;
+        font-size: 0.6rem;
     }
 
 
@@ -66,6 +72,26 @@
         box-sizing: border-box;
     }
 
+    #workshop-toolbar {
+        border-bottom: 1px solid var(--hc-muted);
+        border-top: 1px solid var(--hc-muted);
+        padding: 10px 0px;
+        font-size: 1.3rem;
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        column-gap: 20px;
+    }
+    #workshop-toolbar div {
+        width: max-content;
+        display: flex;
+        flex-direction: row;
+        align-content: center;
+        column-gap: 10px;
+    }
+    #search-box {
+        /* width: 50%; */
+    }
+
 </style>
 <section id="workshop">
     <!-- <div id="borrow-menu">
@@ -74,8 +100,12 @@
     
     <header>Workshop</header>
     <div class="seperator coloured"></div>
-    <span style="font-size: 1rem"
-        >Borrow club equipment here! You have a limited amount of credits to spend, but these are refunded when you return the equipment.</span>
+    <div style="font-size: 1rem; margin-bottom: 20px;"
+        >Borrow club equipment here! You have a limited amount of credits to spend, but these are refunded when you return the equipment.</div>
+    <div id="workshop-toolbar">
+        <input id="search-box">
+        <div>Credits <span id="credit-counter">{{session['user']['data'].get('workshop_credits',0)}}</span></div>
+    </div>
     <div id="toolbox-container"></div>
 
 

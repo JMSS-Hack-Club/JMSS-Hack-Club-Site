@@ -39,16 +39,18 @@ def callback():
     if not user and not session.get('user_authorised_to_login', False):
             return _json_error("Not allowed.", 403)
     session.clear()
+
+    if not user:
+        user = User(sub=claims["sub"], permissions=Perms(session.get('USER_GROUP',Group.CLUB_MEMBER)))
+        db.session.add(user)
+        db.session.commit()
+
     session["user"] = {
         "sub": claims["sub"],
         "email":claims.get("email"),
         "name": claims.get("name"),
+        "data":user.serialise()
         }
-
-    if not user:
-        user = User(sub=session["user"]["sub"], permissions=Perms(session.get('USER_GROUP',Group.CLUB_MEMBER)))
-        db.session.add(user)
-        db.session.commit()
     return redirect(url_for("/.serve_profile"))
 
 @bp.route("/vcc")

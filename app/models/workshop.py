@@ -20,7 +20,7 @@ class Equipment(db.Model):
 
     cover_image: Mapped[str] = mapped_column(nullable=False)
 
-    def __init__(self, name:str, cost:int, cover_image:str, description="", available=True):
+    def __init__(self, name:str, cost:int, cover_image:str, description="", available=True, **extra):
         self.name = name
         self.description = description
         self.cost = cost
@@ -34,5 +34,6 @@ class Equipment(db.Model):
             "name": self.name,
             "description":self.description,
             "cost":self.cost,
-            "cover_image":self.cover_image
+            "cover_image":self.cover_image,
+            "available":self.available
         }

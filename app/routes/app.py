@@ -2,7 +2,10 @@ from typing import Any
 
 from flask import Blueprint, redirect, render_template, request, session, url_for
 
+from ..helpers.auth import login_required
 from ..helpers.permissions import Perms, get_user_perms
+
+
 
 bp = Blueprint("/", __name__)
 
@@ -50,6 +53,7 @@ def serve_rules():
     return _render("rules")
 
 @bp.route("/workshop")
+@login_required
 def serve_workshop():
     return _render("workshop")
 
@@ -61,6 +65,7 @@ def serve_login():
     return _render("login")
 
 @bp.route("/profile")
+@login_required
 def serve_profile():
     return _render("profile")
 

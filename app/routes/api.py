@@ -8,6 +8,8 @@ from ..helpers.permissions import Perms, get_user_perms, Group
 from ..helpers.server import _json_error, _json_success
 from ..models import Notice, Equipment
 
+from collections.abc import Mapping
+
 bp = Blueprint("api", __name__)
 
 
@@ -87,15 +89,16 @@ def get_equipment():
 def create_equipment():
     data = request.get_json()
     equipment = Equipment(
-        name=data.get('name','Unnamed Equipment'), 
-        cost=data.get('cost', 1000),
-        description=data.get('description',''),
-        cover_image=data.get('cover_image','')
+        **data
     )
-    db.session.add(equipment)
-    db.session.commit()
-
+    try:
+        db.session.add(equipment)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        return _json_error('Failed to add new equipment')
     return _json_success({'equipment':equipment.serialise()})
+
 
 
 # @bp.route("/scuta", methods=["POST"])
