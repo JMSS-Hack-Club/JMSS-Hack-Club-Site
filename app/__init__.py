@@ -1,4 +1,5 @@
 import secrets
+from dotenv import load_dotenv
 
 from flask import Flask, session
 from flask_migrate import Migrate
@@ -14,7 +15,7 @@ import jinja2
 import os
 
 def create_app():
-
+    load_dotenv()
     app = Flask(
         "JMSSHC",
         template_folder=resource_path("templates"),
