@@ -1,5 +1,7 @@
 # JMSS Hack Club
 
+https://jmsshc.dino.icu/
+
 Welcome to the official JMSS Hack Club!
 View updates on our club, our members' projects and any upcoming events!
 
@@ -18,5 +20,5 @@ Back end written in Python using:
 - Flask
 - SQLAlchemy
 
-Authentication uses Hack Club auth OIDC. The database only stores user id and permissions.
+Authentication uses Hack Club auth OIDC. The database only stores user identifiers (OIDC sub and slack ID) and permissions.
 
