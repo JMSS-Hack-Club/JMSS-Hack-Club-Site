@@ -114,12 +114,12 @@
     <div id="workshop-toolbar">
         <input id="search-box" type="text">
         <button type="button" id="search-btn">Search</button>
-        {% if Perms.MANAGE_CLUB_EQUIPMENT in user_permissions() %}
+        {% if Perms.MANAGE_CLUB_EQUIPMENT in get_user_perms() %}
         <button type="button" id="manage-equipment-btn">Manage Equipment</button>
         {% endif %}
         <div>Credits: <span id="credit-counter">{{session['user']['data'].get('workshop_credits',0)}}</span></div>
     </div>
-    {% if Perms.BORROW_EQUIPMENT not in user_permissions() %}
+    {% if Perms.BORROW_EQUIPMENT not in get_user_perms() %}
     <style>
         #status-banner {
             background: var(--hc-red);
@@ -169,7 +169,7 @@ async function buildToolbox() {
             ec.classList.add('unavailable')
         }
 
-        {% if Perms.BORROW_EQUIPMENT not in user_permissions() %}
+        {% if Perms.BORROW_EQUIPMENT not in get_user_perms() %}
             ec.classList.add('unavailable')
         {% endif %} 
 
@@ -202,7 +202,7 @@ async function buildToolbox() {
 
         textBody.append(tagListContainer, eName, costText)
 
-        {% if Perms.BORROW_EQUIPMENT in user_permissions() %}
+        {% if Perms.BORROW_EQUIPMENT in get_user_perms() %}
         ec.onclick = () => {
 
         }
@@ -213,7 +213,7 @@ async function buildToolbox() {
 }
 
 
-{% if Perms.BORROW_EQUIPMENT in user_permissions() %}
+{% if Perms.BORROW_EQUIPMENT in get_user_perms() %}
     function openBorrowMenu() {
         
     } 

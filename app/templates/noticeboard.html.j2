@@ -2,7 +2,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/noticeboard.css') }}" />
     <header>Noticeboard</header>
     <div class="seperator coloured"></div>
-    {% if Perms.CREATE_NOTICE in user_permissions() %}
+    {% if Perms.CREATE_NOTICE in get_user_perms() %}
     <style>
 
         #toolbar {
@@ -97,7 +97,7 @@
             <textarea id="content" name="content"  placeholder="Enter text"></textarea>
         </div>
 
-        {% if Perms.CREATE_PUBLIC_NOTICE in user_permissions() %}
+        {% if Perms.CREATE_PUBLIC_NOTICE in get_user_perms() %}
         <div class="field-group">
             <label for="public">Public</label>
             <input id="public" name="public" type="checkbox" class="field-input">

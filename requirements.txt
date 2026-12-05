@@ -9,3 +9,4 @@ toml
 pytz
 pyinstaller
 python-dotenv
+waitress

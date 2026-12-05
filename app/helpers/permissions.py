@@ -1,4 +1,5 @@
 from enum import IntEnum, IntFlag, auto
+from flask import session
 
 
 class Perms(IntFlag):
@@ -26,11 +27,7 @@ class Group(IntEnum):
     CLUB_LEADER = CLUB_COLEADER + Perms.MANAGE_MEMBERS + Perms.MANAGE_CLUB_EQUIPMENT
 
 
-def get_user_perms(sub:str)->Perms:
-    from ..models import User
-    user = User.query.filter(User.sub == sub).first()
-    user_perms = Perms(0)
-    if user:
-        assert type(user) is User
-        user_perms = Perms(user.permissions)
-    return user_perms
+def get_user_perms()->Perms:
+    if "user" not in session:
+        return Perms(0)
+    return Perms(session['user']['data'].get('permissions',Perms(0)))

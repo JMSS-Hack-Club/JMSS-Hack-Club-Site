@@ -53,7 +53,7 @@ def create_app():
         from .helpers.permissions import Group, Perms, get_user_perms
 
 
-        return {"Perms": Perms, "Group": Group, "get_user_perms": get_user_perms, "user_permissions":lambda: Perms(session['user']['data'].get('permissions',Perms(0)))}
+        return {"Perms": Perms, "Group": Group, "get_user_perms": get_user_perms}
     
     db.init_app(app)
     Migrate(app,db)

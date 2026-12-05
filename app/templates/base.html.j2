@@ -54,7 +54,7 @@
                                         >Profile</a
                                     >
                                 </li>
-                                {% if Perms.MANAGE_MEMBERS in user_permissions() %}
+                                {% if Perms.MANAGE_MEMBERS in get_user_perms() %}
                                     <li>
                                         <a class="nav-btn" data-page="admin">Admin</a>
                                     </li>
