@@ -1,4 +1,7 @@
 from app import create_app
+from dotenv import load_dotenv
+
+import os
 
 app = create_app()
 print()
@@ -12,6 +15,6 @@ print(
 )
 app.run(
     debug=True,
-    host="localhost",
-    port=9999
+    host=os.getenv('HOST','localhost'),
+    port=int(os.getenv('PORT','9999'))
 )
