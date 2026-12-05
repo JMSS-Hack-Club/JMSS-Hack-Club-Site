@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 
 import os
 
+load_dotenv()
 app = create_app()
 print()
 print(
@@ -14,7 +15,7 @@ print(
     "===========================================================================\n"
 )
 app.run(
-    debug=True,
+    debug=bool(os.getenv('DEVELOPMENT')),
     host=os.getenv('HOST','localhost'),
     port=int(os.getenv('PORT','9999'))
 )
