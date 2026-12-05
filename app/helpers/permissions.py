@@ -33,5 +33,4 @@ def get_user_perms(sub:str)->Perms:
     if user:
         assert type(user) is User
         user_perms = Perms(user.permissions)
-        print(user.serialise())
     return user_perms

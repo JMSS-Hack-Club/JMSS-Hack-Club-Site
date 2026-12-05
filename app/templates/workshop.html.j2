@@ -27,8 +27,9 @@
     }
 
     .equipment-card.unavailable {
-        pointer-events: none;
+        /* pointer-events: none; */
         filter: brightness(0.8);
+        cursor: not-allowed;
     }
 
     .equipment-card:hover {
@@ -168,6 +169,10 @@ async function buildToolbox() {
             ec.classList.add('unavailable')
         }
 
+        {% if Perms.BORROW_EQUIPMENT not in Perms(session['user']['data'].get('permissions', Perms(0))) %}
+            ec.classList.add('unavailable')
+        {% endif %} 
+
         const coverImage = document.createElement('div')
         coverImage.classList.add('cover-image')
         coverImage.style.backgroundImage = `url(${equipment['cover_image']})`
@@ -197,9 +202,11 @@ async function buildToolbox() {
 
         textBody.append(tagListContainer, eName, costText)
 
+        {% if Perms.BORROW_EQUIPMENT in Perms(session['user']['data'].get('permissions', Perms(0))) %}
         ec.onclick = () => {
 
         }
+        {% endif %}
 
         toolbox.appendChild(ec)
     }

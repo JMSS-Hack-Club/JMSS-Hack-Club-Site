@@ -1,7 +1,7 @@
 import secrets
 
 from dotenv import load_dotenv
-from flask import Flask
+from flask import Flask, session
 from flask_migrate import Migrate
 
 from app.helpers.paths import resource_path
@@ -55,7 +55,7 @@ def create_app():
         from .helpers.permissions import Group, Perms, get_user_perms
 
 
-        return {"Perms": Perms, "Group": Group, "get_user_perms": get_user_perms}
+        return {"Perms": Perms, "Group": Group, "get_user_perms": get_user_perms, "user_permissions":lambda: Perms(session['user']['data'].get('permissions',Perms(0)))}
     
     db.init_app(app)
     Migrate(app,db)

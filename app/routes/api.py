@@ -29,6 +29,7 @@ def fetch_notices():
     return jsonify({"notices": [n.serialise() for n in notices]})
 
 @bp.route("/notices", methods=["POST"])
+@login_required
 def create_notice():
     data = request.get_json()
     if "user" not in session:
