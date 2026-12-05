@@ -3,23 +3,21 @@ from enum import IntEnum, IntFlag, auto
 
 class Perms(IntFlag):
 
-    VIEW_PRIVATE_NOTICE = 1
+    VIEW_PRIVATE_NOTICE     = 2**0
+    CREATE_NOTICE           = 2**1
+    DELETE_NOTICE           = 2**2
+    CREATE_PUBLIC_NOTICE    = 2**3
+    DELETE_OTHERS_NOTICE    = 2**4
+    VIEW_PRIVATE_SHIP       = 2**5
+    UPLOAD_SHIP             = 2**6
+    UPLOAD_PUBLIC_SHIP      = 2**7
+    DELETE_SHIP             = 2**8
+    DELETE_OTHERS_SHIP      = 2**9
+    BORROW_EQUIPMENT        = 2**10
+    MANAGE_MEMBERS          = 2**11
+    MANAGE_CLUB_EQUIPMENT   = 2**12
 
-    CREATE_NOTICE = 2
-    DELETE_NOTICE = 4
-    CREATE_PUBLIC_NOTICE = 8
-    DELETE_OTHERS_NOTICE = 16
 
-    VIEW_PRIVATE_SHIP = 32
-
-    UPLOAD_SHIP = 64
-    UPLOAD_PUBLIC_SHIP = 128
-    DELETE_SHIP = 256
-    DELETE_OTHERS_SHIP = 512
-
-    BORROW_EQUIPMENT = 1024
-
-    MANAGE_MEMBERS = 2048
 
 class Group(IntEnum):
     VISITOR = 0

@@ -82,7 +82,7 @@
         padding: 10px 0px;
         font-size: 1.3rem;
         display: grid;
-        grid-template-columns: repeat(1,1fr) 50px max-content;
+        grid-template-columns: repeat(1,1fr) 50px max-content max-content;
         column-gap: 20px;
     }
     #workshop-toolbar div {
@@ -111,13 +111,124 @@
     <div style="font-size: 1rem; margin-bottom: 20px;"
         >Borrow club equipment here! You have a limited amount of credits to spend, but these are refunded when you return the equipment.</div>
     <div id="workshop-toolbar">
-        <input id="search-box" type="text"> <button type="button" id="search-btn">Search</button>
+        <input id="search-box" type="text">
+        <button type="button" id="search-btn">Search</button>
+        {% if session['user']['data'].get('permissions',Perms(0)) %}
+        <button type="button" id="manage-equipment-btn">Manage Equipment</button>
+        {% endif %}
         <div>Credits: <span id="credit-counter">{{session['user']['data'].get('workshop_credits',0)}}</span></div>
     </div>
+    {% if Perms.BORROW_EQUIPMENT not in Perms(session['user']['data'].get('permissions', Perms(0))) %}
+    <style>
+        #status-banner {
+            background: var(--hc-red);
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+    <div id="status-banner">
+        <header>You do not have permission to borrow equipment.</header>
+        <span>Talk to your club leader if you have any questions</span>
+    </div>
+    {% endif %}
     <div id="toolbox-container"></div>
 
 
 
 
 </section>
-<script src="{{url_for('static', filename="js/workshop.js")}}"></script>
+<script>
+async function buildToolbox() {
+    const search = document.getElementById('search-box')
+
+    const query = new URLSearchParams({
+        search_query: search.value
+    });
+    const response = await fetch(`/api/workshop/equipment?${query.toString()}`,
+        {
+            method: 'GET'
+        }
+
+    )
+
+    if (!response.ok) {
+        throw new Error(`${response.status} : ${response.statusText}`)
+    }
+    const data = await response.json()
+
+    const toolbox = document.getElementById('toolbox-container')
+    toolbox.innerHTML = ''
+
+    for (const equipment of data['equipment']) {
+        
+        const ec = document.createElement('div')
+        ec.classList.add('equipment-card')
+
+        if (!equipment['available']) {
+            ec.classList.add('unavailable')
+        }
+
+        const coverImage = document.createElement('div')
+        coverImage.classList.add('cover-image')
+        coverImage.style.backgroundImage = `url(${equipment['cover_image']})`
+        ec.append(coverImage)
+
+        const textBody = document.createElement('div')
+        ec.append(textBody)
+
+        const tagListContainer = document.createElement('div')
+        tagListContainer.classList.add('taglist')
+
+        const tagList = document.createElement('ul')
+        tagListContainer.append(tagList)
+
+        for (tag in equipment['tags']) {
+            const tag = document.createElement('li')
+            tag.textContent = tag
+            tagList.append(tag)
+        }
+
+        const eName = document.createElement('header')
+        eName.textContent = equipment['name']
+
+        const costText = document.createElement('div')
+        costText.classList.add('cost')
+        costText.textContent = `${equipment['cost']} Credit(s)`
+
+        textBody.append(tagListContainer, eName, costText)
+
+        ec.onclick = () => {
+
+        }
+
+        toolbox.appendChild(ec)
+    }
+}
+
+
+{% if Perms.BORROW_EQUIPMENT in Perms(session['user']['data'].get('permissions', Perms(0))) %}
+    function openBorrowMenu() {
+        
+    } 
+{% endif %}
+
+$(()=>{
+    document.getElementById('search-box').value = ''
+    const placeholders = [
+        'Thingimabob', 
+        'hot stick',
+        'what was it called again...',
+        'USB',
+        'Filter by name...',
+        '4D printer',
+        'Screwdriver',
+        'Sledgehammer',
+        'welding torch'
+    ]
+
+    
+    document.getElementById('search-box').placeholder = placeholders[Math.round(placeholders.length * Math.random())]
+    document.getElementById('search-btn').onclick = buildToolbox
+    buildToolbox()
+})
+</script>
