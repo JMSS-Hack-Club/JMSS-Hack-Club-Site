@@ -20,12 +20,11 @@ def _is_ajax():
 
 def _render(page_name: str, **jinja_vars: Any):
     if page_name not in ALLOWED_PAGES:
-        return render_template("404.html", url_string=page_name), 404
+        return render_template("404.html.j2", url_string=page_name), 404
     if _is_ajax():
-        template = f"{page_name}.html"
-        return render_template(template, **jinja_vars), 200
+        return render_template([f"{page_name}.html.j2", f"{page_name}.html"], **jinja_vars), 200
     else:
-        return render_template("base.html", page=page_name, **jinja_vars), 200
+        return render_template("base.html.j2", page=page_name, **jinja_vars), 200
 
 
 @bp.route("/")
