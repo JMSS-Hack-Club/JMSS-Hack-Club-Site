@@ -1,17 +1,21 @@
 <style>
+    section#workshop {
+        padding: 0px 50px 50px 50px; 
+    }
+
     #toolbox-container {
         position: relative;
         margin-top: 20px;
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
         column-gap: 10px;
         row-gap: 10px;
+        grid-template-columns: repeat(3,1fr);
     }
 
     .equipment-card {
         /* width: 100%; */
-        aspect-ratio: 1;
+        aspect-ratio: 1.2;
         background-color: var(--background-dim);
         border-radius: 5px;
         padding: 20px;
@@ -78,7 +82,7 @@
         padding: 10px 0px;
         font-size: 1.3rem;
         display: grid;
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(1,1fr) 50px max-content;
         column-gap: 20px;
     }
     #workshop-toolbar div {
@@ -92,6 +96,10 @@
         /* width: 50%; */
     }
 
+    #credit-counter {
+        color: var(--hc-yellow);
+    }
+
 </style>
 <section id="workshop">
     <!-- <div id="borrow-menu">
@@ -103,8 +111,8 @@
     <div style="font-size: 1rem; margin-bottom: 20px;"
         >Borrow club equipment here! You have a limited amount of credits to spend, but these are refunded when you return the equipment.</div>
     <div id="workshop-toolbar">
-        <input id="search-box">
-        <div>Credits <span id="credit-counter">{{session['user']['data'].get('workshop_credits',0)}}</span></div>
+        <input id="search-box"> <button type="button" id="search-btn">Search</button>
+        <div>Credits: <span id="credit-counter">{{session['user']['data'].get('workshop_credits',0)}}</span></div>
     </div>
     <div id="toolbox-container"></div>
 
