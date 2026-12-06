@@ -11,12 +11,14 @@ Visit us at https://jmsshc.dino.icu/
 
 
 ## Club Members
-Access to a noticeboard for updates and any news
-Equipment and materials portal, borrow and request any tools you might need 
+- Access to a noticeboard for updates and any news
+- Equipment and materials portal, borrow and request any tools you might need (WIP)
+
 
 ## Leaders
-Member management (WIP)
-Inventory Tracking (WIP)
+- Member management (WIP)
+- Inventory Tracking (WIP)
+
 
 # Workings
 This is hosted on Hack Club Nest and domain is from the Hack Club DNS. 
@@ -31,4 +33,9 @@ Back end written in Python using:
 - SQLAlchemy
 
 Authentication uses Hack Club auth OIDC. The database only stores user identifiers (OIDC sub and slack ID) and permissions.
+
+## Login flow
+- Open login page
+- Enter the club code provided by your leader
+- Authenticate through Hack Club auth
 

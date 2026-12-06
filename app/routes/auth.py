@@ -121,6 +121,22 @@ def logout():
     session.clear()
     return redirect("/")
 
+@bp.route("/logoutdelete")
+@login_required
+def logoutdelete():
+    uid = session['user']['data']['id']
+    usub = session['user']['data']['sub']
+    user = User.query.filter(User.id == uid, User.sub == usub).first()
+    if user:
+        try:
+            db.session.delete(user)
+            db.session.commit()
+        except SQLAlchemyError:
+            log.exception('DB Error - User delete')
+            db.session.rollback()
+
+    session.clear()
+    return redirect("/")
 
 @bp.route("/test")
 @login_required
