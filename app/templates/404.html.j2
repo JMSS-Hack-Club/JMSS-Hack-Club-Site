@@ -5,8 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>404</title>
     </head>
-    <body
-        style="
+    <body>
+        <style>
+            body {
             background: #17171d;
             color: #e1e1e1;
             display: grid;
@@ -17,8 +18,26 @@
             overflow: hidden;
             margin: 0;
             font-size: 1.5rem;
-        "
-    >
+            }
+
+            a {
+                margin-top: 20px;
+                color: #e1e1e1;
+                text-decoration: none;
+                text-align: center;
+                font-size: 1.2rem;
+                border: 1px solid #e1e1e1;
+                padding: 10px 20px;
+                border-radius: 5px;
+            }
+
+            a:visited {
+                color: #e1e1e1;
+            }
+
+
+        </style>
         Yeah no, that link doesn't exist.
+        <a href="/">Return Home</a>
     </body>
 </html>
