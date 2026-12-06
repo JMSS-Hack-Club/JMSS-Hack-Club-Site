@@ -104,8 +104,13 @@ def verify_club_code():
 def create_club_code():
     auth_code = AuthCode()
 
-    db.session.add(auth_code)
-    db.session.commit()
+    try:
+        db.session.add(auth_code)
+        db.session.commit()
+    except SQLAlchemyError:
+        log.exception('DB Error - Club Code Generate')
+        db.session.rollback()
+        return _json_error('Failed to generate CC')
     user :User= session['user']['data']
     log.info(f'({user.name})<{user.sub}> Created new Club Code "{auth_code.code}"')
     return _json_success({'auth_code':auth_code.serialise()})
