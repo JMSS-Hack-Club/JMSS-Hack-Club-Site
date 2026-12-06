@@ -34,4 +34,6 @@ class User(db.Model):
             "sub": self.sub,
             "permissions":Perms(self.permissions),
             "workshop_credits":self.workshop_credits,
+            "burrowed_equipment":self.borrowed_equipment,
+            "burrowed_equipment_count":len(self.borrowed_equipment)
         }

@@ -4,6 +4,31 @@
         height: max-content;
     }
 
+    table {
+        background-color: var(--background-darker);
+        width: auto;
+        width: -moz-available;
+        width: -webkit-fill-available;
+        border-collapse: collapse;
+    }
+
+    table th {
+        background-color: var(--background-dim);
+    }
+
+    td,th {
+        padding: 10px 20px;
+        text-align: left;
+    }
+
+    td p {
+        margin: 5px;
+    }
+
+    tr {
+        border: 1px solid var(--hc-muted);
+        background-color: var(--background-dark);
+    }
 
 </style>
 
@@ -13,7 +38,15 @@
     
     <header>Members</header>
     <table id="member-table">
-        <thead></thead>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Sub</th>
+                <th>Perms</th>
+                <th>Credits</th>
+                <th>Equipment</th>
+            </tr>
+        </thead>
         <tbody id="member-table-body"></tbody>
     </table>
 
@@ -53,7 +86,10 @@
                 const creditsText = document.createElement("td");
                 creditsText.textContent = member.workshop_credits
 
-                row.append(nameText, subText, permissionsText, creditsText);
+                const eText = document.createElement("td")
+                eText.textContent = member.burrowed_equipment_count
+
+                row.append(nameText, subText, permissionsText, creditsText, eText);
                 table.append(row);
             }
         }
