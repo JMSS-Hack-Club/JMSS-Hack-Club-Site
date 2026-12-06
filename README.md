@@ -5,11 +5,16 @@ https://jmsshc.dino.icu/
 Welcome to the official JMSS Hack Club!
 View updates on our club, our members' projects and any upcoming events!
 
-For club members, you have access to the equipment and materials portal.
+## Club Members
+Access to a noticeboard for updates and any news
+Equipment and materials portal, borrow and request any tools you might need 
 
+## Leaders
+Member management (WIP)
+Inventory Tracking (WIP)
 
 # Workings
-This is hosted on Hack Club Nest. 
+This is hosted on Hack Club Nest and domain is from the Hack Club DNS. 
 
 Front end written in HTML, CSS & JS using:
 - jQuery

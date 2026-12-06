@@ -18,7 +18,7 @@ class User(db.Model):
 
     workshop_credits: Mapped[int] = mapped_column(Integer, default=0)
 
-    borrowed_equipment = relationship('Equipment', backref='current_user')
+    # borrowed_equipment = relationship('Equipment', backref='current_user')
 
     def __init__(self, sub:str, permissions:Perms|None = None, workshop_credits=5, slack_id:str=""):
         if not permissions:
@@ -34,6 +34,6 @@ class User(db.Model):
             "sub": self.sub,
             "permissions":Perms(self.permissions),
             "workshop_credits":self.workshop_credits,
-            "burrowed_equipment":self.borrowed_equipment,
-            "burrowed_equipment_count":len(self.borrowed_equipment)
+            # "burrowed_equipment":self.borrowed_equipment,
+            # "burrowed_equipment_count":len(self.borrowed_equipment)
         }

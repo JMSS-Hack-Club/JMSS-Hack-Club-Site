@@ -99,8 +99,9 @@ def create_equipment():
     try:
         db.session.add(equipment)
         db.session.commit()
-    except SQLAlchemyError:
+    except SQLAlchemyError as e:
         db.session.rollback()
+        print(e)
         return _json_error('Failed to add new equipment')
     return _json_success({'equipment':equipment.serialise()})
 
