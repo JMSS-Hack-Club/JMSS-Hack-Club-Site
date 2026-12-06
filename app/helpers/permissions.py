@@ -1,4 +1,5 @@
-from enum import IntEnum, IntFlag, auto
+from enum import IntEnum, IntFlag
+
 from flask import session
 
 

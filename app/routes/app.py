@@ -1,11 +1,8 @@
 from typing import Any
 
-from flask import Blueprint, redirect, render_template, request, session, url_for
+from flask import Blueprint, redirect, render_template, request, url_for
 
 from ..helpers.auth import login_required
-from ..helpers.permissions import Perms, get_user_perms
-
-
 
 bp = Blueprint("/", __name__)
 

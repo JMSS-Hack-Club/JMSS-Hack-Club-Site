@@ -1,10 +1,12 @@
 
 import os
 import re
+from logging import getLogger
 
 from authlib.integrations.flask_client import OAuthError
 from flask import Blueprint, redirect, request, session, url_for
 from markupsafe import escape
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.helpers.auth import login_required
 from app.helpers.permissions import Group, Perms
@@ -15,7 +17,7 @@ from ..models import AuthCode, User
 
 bp = Blueprint("auth", __name__)
 
-
+log = getLogger('app')
 
 base_permission = Perms(0)
 
@@ -37,13 +39,19 @@ def callback():
 
     user : User|None = User.query.filter(User.id == claims["sub"]).first()
     if not user and not session.get('user_authorised_to_login', False):
-            return _json_error("Not allowed.", 403)
+        log.info(f'Unauthorised login attempted by {claims['sub']} <{claims['email']}>')
+        return _json_error("Not allowed.", 403)
 
     if not user:
-        user = User(sub=claims["sub"], permissions=Perms(session.get('user_group',Group.CLUB_MEMBER)))
-        print('Created user with permissions ', user.permissions)
-        db.session.add(user)
-        db.session.commit()
+        user = User(sub=claims["sub"], permissions=Perms(session.get('user_group',Group.CLUB_MEMBER)), name=claims['name'])
+        log.info(f'Creating a new user for {claims['name']} <{claims['email']}> with permissions {user.permissions}')
+        try:
+            db.session.add(user)
+            db.session.commit()
+        except SQLAlchemyError:
+            log.exception('DB Error - User Create <from initial login>')
+            db.session.rollback()
+
     session.clear()
 
     session["user"] = {
@@ -76,6 +84,7 @@ def verify_club_code():
             AuthCode(code=user_code)
         )
         db.session.commit()
+        log.info(f'Club Code Override [{user_code}] authenticated, elevating to LEADER')
         return redirect(url_for("auth.login"))
 
 
@@ -83,18 +92,22 @@ def verify_club_code():
     if not auth_code_valid:
         return _json_error('Invalid Code. ACS', 403)
 
+    log.info(f'Club Code [{auth_code_valid}] authenticated')
+
     session['user_member_code'] = user_code
     session['user_authorised_to_login'] = True
     session['user_group'] = Group.CLUB_MEMBER
     return redirect(url_for("auth.login"))
 
 @bp.route("/ccc", methods=['POST'])
+@login_required
 def create_club_code():
     auth_code = AuthCode()
 
     db.session.add(auth_code)
     db.session.commit()
-
+    user :User= session['user']['data']
+    log.info(f'({user.name})<{user.sub}> Created new Club Code "{auth_code.code}"')
     return _json_success({'auth_code':auth_code.serialise()})
 
 @bp.route("/logout")

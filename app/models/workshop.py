@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-from sqlalchemy import Integer, Boolean, ForeignKey
+from sqlalchemy import Boolean, Integer
 from sqlalchemy.orm import Mapped, mapped_column
+
 from . import db
 
 

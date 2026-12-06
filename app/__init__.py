@@ -1,20 +1,18 @@
-import secrets
-from dotenv import load_dotenv
-
-from flask import Flask, session
-from flask_migrate import Migrate
-
-from app.helpers.paths import resource_path
-
-from .routes import register_routes
-from .extensions import db, oauth
-
+import os
 from pathlib import Path
 
-import jinja2
-import os
+from dotenv import load_dotenv
+from flask import Flask
+from flask_migrate import Migrate
+
+from app.extensions import db, oauth
+from app.helpers.logging import initialise_logging
+from app.helpers.paths import resource_path
+from app.routes import register_routes
+
 
 def create_app():
+    initialise_logging()
     load_dotenv()
     app = Flask(
         "JMSSHC",
@@ -73,5 +71,9 @@ def create_app():
     from .models import create_db
     create_db(app)
     register_routes(app)
+
+    from logging import getLogger
+    log= getLogger('app')
+    log.info('Starting up Flask app')
 
     return app

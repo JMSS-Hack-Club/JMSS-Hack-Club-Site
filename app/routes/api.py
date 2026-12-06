@@ -1,17 +1,18 @@
 
+from logging import getLogger
+
 from flask import Blueprint, jsonify, request, session
 from sqlalchemy.exc import SQLAlchemyError
 
 from ..extensions import db
 from ..helpers.auth import login_required
-from ..helpers.permissions import Perms, get_user_perms, Group
+from ..helpers.permissions import Perms, get_user_perms
 from ..helpers.server import _json_error, _json_success
-from ..models import Notice, Equipment, User
-
-from collections.abc import Mapping
+from ..models import Equipment, Notice, User
 
 bp = Blueprint("api", __name__)
 
+log = getLogger('app')
 
 @bp.route("/notices", methods=["GET"])
 def fetch_notices():
@@ -45,8 +46,8 @@ def create_notice():
         db.session.add(notice)
         db.session.commit()
         return _json_success(notice.serialise(), 201)
-    except SQLAlchemyError as e:
-        print(e)
+    except SQLAlchemyError:
+        log.exception('DB Error - Notice Create')
         db.session.rollback()
         return _json_error("Database error while creating notice", 500)
 
@@ -70,6 +71,7 @@ def delete_notice():
                     {'message': f'Notice "{notice.title}" ({notice.id}) deleted successfully'}
                 )
             except SQLAlchemyError:
+                log.exception('DB Error - Notice Delete')
                 db.session.rollback()
                 return _json_error(
                     f'Database error while trying to delete Notice:"{notice.title}', 500
@@ -90,7 +92,7 @@ def get_equipment():
     return _json_success({'equipment':[e.serialise() for e in equipment]})
 
 @bp.route("/workshop/equipment", methods=["POST"])
-# @login_required
+@login_required
 def create_equipment():
     data = request.get_json()
     equipment = Equipment(
@@ -99,9 +101,9 @@ def create_equipment():
     try:
         db.session.add(equipment)
         db.session.commit()
-    except SQLAlchemyError as e:
+    except SQLAlchemyError:
         db.session.rollback()
-        print(e)
+        log.exception('DB Error - Equipment Create')
         return _json_error('Failed to add new equipment')
     return _json_success({'equipment':equipment.serialise()})
 
