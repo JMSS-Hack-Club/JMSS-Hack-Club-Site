@@ -60,7 +60,7 @@
 
         .field-group input[type="checkbox"] {
             display: inline-block;
-            align-self: baseline;
+            justify-self: baseline;
         }
 
         .field-group textarea#content {
@@ -149,8 +149,14 @@
                     const formData = new FormData(this)
                     var object = {};
                     formData.forEach((value, key) => {
-                        object[key] = value;
+                        if (key === 'public'){
+                            object['public'] = document.getElementById('public').checked
+                        } else {
+                            object[key] = value;
+                        }
                     });
+                
+
                     const response = await fetch('/api/notices',
                         {
                             method: 'POST',
