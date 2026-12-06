@@ -1,15 +1,26 @@
+<style>
+    table { 
+        width: 100%;
+        height: max-content;
+    }
+
+
+</style>
+
 <section>
     <header>Admin Panel</header>
     <div class="seperator coloured"></div>
     
     <header>Members</header>
     <table id="member-table">
-
+        <thead></thead>
+        <tbody id="member-table-body"></tbody>
     </table>
 
     <script>
         async function buildMemberTable() {
-            const table = document.getElementById('member-table');
+            const table = document.getElementById('member-table-body');
+            table.innerHTML = ''
 
             const response = await fetch('/api/members',
                 {
@@ -25,26 +36,30 @@
 
             console.log(data)
 
-            const board = document.getElementById('board')
-            board.innerHTML = ''
 
-            for (const notice of data['notices']) {
-                
-                const n = document.createElement('div')
-                n.classList.add('notice')
+            for (const member of data['members']) {
+                const row = document.createElement("tr");
 
-                n.innerHTML = `
-                    <header>${notice['title']}</header>
-                    <div class="date">${notice['date']}<div>
-                    <div class="text">${marked.parse(notice['content'])}</div
-                `
+                row.id = `member-${member.id}`;
+                const nameText = document.createElement("td");
+                nameText.textContent = member.name;
 
-                board.appendChild(n)
+                const subText = document.createElement("td");
+                subText.textContent = member.sub
+
+                const permissionsText = document.createElement("td");
+                permissionsText.textContent = member.permissions;
+
+                const creditsText = document.createElement("td");
+                creditsText.textContent = member.workshop_credits
+
+                row.append(nameText, subText, permissionsText, creditsText);
+                table.append(row);
             }
         }
 
         $(()=>{
-
+            buildMemberTable()
         })
     </script>
 </section>

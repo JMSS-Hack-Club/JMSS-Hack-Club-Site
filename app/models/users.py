@@ -13,18 +13,20 @@ class User(db.Model):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
 
     sub:Mapped[str] = mapped_column()
+    slack_id:Mapped[str] = mapped_column(default='')
     permissions: Mapped[Perms] = mapped_column(Integer, default=0)
 
     workshop_credits: Mapped[int] = mapped_column(Integer, default=0)
 
     borrowed_equipment = relationship('Equipment', backref='current_user')
 
-    def __init__(self, sub:str, permissions:Perms|None = None, workshop_credits=5):
+    def __init__(self, sub:str, permissions:Perms|None = None, workshop_credits=5, slack_id:str=""):
         if not permissions:
             permissions = Perms(0)
         self.permissions = permissions
         self.sub = sub
         self.workshop_credits = workshop_credits
+        self.slack_id = slack_id
 
     def serialise(self)->dict:
         return {
