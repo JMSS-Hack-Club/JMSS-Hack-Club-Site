@@ -10,12 +10,12 @@
         display: grid;
         column-gap: 10px;
         row-gap: 10px;
-        grid-template-columns: repeat(3,1fr);
+        grid-template-columns: repeat(2,1fr);
     }
 
     .equipment-card {
         /* width: 100%; */
-        aspect-ratio: 1.2;
+        aspect-ratio: 1.5;
         background-color: var(--background-dim);
         border-radius: 5px;
         padding: 20px;
@@ -114,8 +114,8 @@
     <div id="workshop-toolbar">
         <input id="search-box" type="text">
         <button type="button" id="search-btn">Search</button>
-        {% if Perms.MANAGE_CLUB_EQUIPMENT in get_user_perms() %}
-        <button type="button" id="manage-equipment-btn">Manage Equipment</button>
+        {% if Perms.MANAGE_EQUIPMENT in get_user_perms() %}
+        <button type="button" id="manage-equipment-btn" onclick="document.getElementById('nec').classList.toggle('hidden')">Manage Equipment</button>
         {% endif %}
         <div>Credits: <span id="credit-counter">{{session['user']['data'].get('workshop_credits',0)}}</span></div>
     </div>
@@ -132,6 +132,42 @@
         <span>Talk to your club leader if you have any questions</span>
     </div>
     {% endif %}
+    {% if Perms.MANAGE_EQUIPMENT in get_user_perms() %}
+    <style>
+        div.hidden {
+            display: none;
+        }
+
+    </style>
+    <div id="nec">
+        <form id="new-equipment-form">
+            <header>Add Equipment</header>
+            <div class="field-group">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" maxlength="100" required class="field-input"
+                    placeholder="Thingimabob">
+            </div>
+
+            <div class="field-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description"  placeholder="Enter text"></textarea>
+            </div>
+
+            <div class="field-group">
+                <label for="cost">Credit Cost</label>
+                <input id="cost" name="cost" type="number" class="field-input" min="0">
+            </div>
+
+            <div class="field-group">
+                <label for="cover_image">Image Link</label>
+                <input id="cover_image" name="cover_image" type="text" class="field-input">
+            </div>
+
+            <button id="add-button" type="submit">Add</button>
+
+        </form>
+    </div>
+    {% endif %}
     <div id="toolbox-container"></div>
 
 
@@ -139,6 +175,36 @@
 
 </section>
 <script>
+{% if Perms.MANAGE_EQUIPMENT in get_user_perms() %}
+$(async ()=>{
+    $('#new-equipment-form').on('submit',async (e)=>{
+        e.preventDefault();
+        const formData = new FormData(e.target)
+        var object = {};
+        formData.forEach((value, key) => {
+                object[key] = value;
+        });
+        const response = await fetch('/api/workshop/equipment',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(object)
+            }
+
+        )
+
+        if (!response.ok) {
+            throw new Error(`${response.status} : ${response.statusText}`)
+        }
+        e.target.reset()
+        buildToolbox()
+    })
+})
+
+{% endif %}
+
 async function buildToolbox() {
     const search = document.getElementById('search-box')
 

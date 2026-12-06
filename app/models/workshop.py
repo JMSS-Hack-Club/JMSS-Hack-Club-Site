@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from markupsafe import escape
 from sqlalchemy import Boolean, Integer
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -26,7 +27,7 @@ class Equipment(db.Model):
         self.description = description
         self.cost = cost
         self.available = available
-        self.cover_image = cover_image
+        self.cover_image = escape(cover_image)
 
 
     def serialise(self)->dict:
