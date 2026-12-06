@@ -1,9 +1,11 @@
 # JMSS Hack Club
 
-https://jmsshc.dino.icu/
 
 Welcome to the official JMSS Hack Club!
 View updates on our club, our members' projects and any upcoming events!
+
+Visit us at https://jmsshc.dino.icu/
+
 
 ## Club Members
 Access to a noticeboard for updates and any news

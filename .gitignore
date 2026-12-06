@@ -7,3 +7,4 @@ migrations/
 build/
 dist/
 data/
+*/__pycache__/
