@@ -76,7 +76,7 @@ def verify_club_code():
 
     if user_code.lower() == os.getenv('CLUB_CODE_OVERRIDE'):
         cco_code = auth_code.first()
-        if cco_code and not cco_code.valid:
+        if cco_code:
             return _json_error('Invalid Code. ACI', 403)
         session['user_authorised_to_login'] = True
         session['user_group'] = Group.CLUB_LEADER
