@@ -10,7 +10,7 @@ from . import db
 
 
 class AuthCode(db.Model):
-    __tablename__ = ""
+    __tablename__ = "authcodes"
     id: Mapped[uuid.UUID] = mapped_column(UUID, primary_key=True, default=uuid.uuid4())
 
     code: Mapped[str] = mapped_column(nullable=False)

@@ -111,8 +111,8 @@ def create_club_code():
         log.exception('DB Error - Club Code Generate')
         db.session.rollback()
         return _json_error('Failed to generate CC')
-    user :User= session['user']['data']
-    log.info(f'({user.name})<{user.sub}> Created new Club Code "{auth_code.code}"')
+    user = session['user']['data']
+    log.info(f'({user.get('name','Unknown')})<{user.get('sub','Unknown')}> Created new Club Code "{auth_code.code}"')
     return _json_success({'auth_code':auth_code.serialise()})
 
 @bp.route("/logout")
