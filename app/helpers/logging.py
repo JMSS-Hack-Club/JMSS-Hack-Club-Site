@@ -4,7 +4,7 @@ import logging
 import logging.config
 from pathlib import Path
 
-_LOG_PATH = Path(__file__).resolve().parent.parent / "data/logs"
+_LOG_PATH = Path(__file__).resolve().parent.parent.parent / "data/logs"
 _LOG_FMT = (
     "%(asctime)s | %(levelname)-8s | %(name)s | %(funcName)-15s:%(lineno)d | %(message)s"
 )
