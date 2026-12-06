@@ -1,5 +1,6 @@
 # JMSS Hack Club
 
+**FOR TERRA REVIEWERS USE THIS CLUB CODE TO LOG IN ER88-21O-AOC1**
 
 Welcome to the official JMSS Hack Club!
 View updates on our club, our members' projects and any upcoming events!
