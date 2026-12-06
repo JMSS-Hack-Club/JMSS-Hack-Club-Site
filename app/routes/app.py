@@ -9,7 +9,7 @@ from ..helpers.permissions import Perms, get_user_perms
 
 bp = Blueprint("/", __name__)
 
-ALLOWED_PAGES = ['home','noticeboard','ships','rules','login','profile','workshop']
+ALLOWED_PAGES = ['home','noticeboard','ships','rules','login','profile','workshop','admin']
 
 def _is_ajax():
     """
@@ -63,6 +63,11 @@ def serve_login():
 @login_required
 def serve_profile():
     return _render("profile")
+
+@bp.route("/admin")
+@login_required
+def serve_admin():
+    return _render("admin")
 
 @bp.route("/page/<string:page>", methods=["GET"])
 def page_fragment(page: str, **kwargs):

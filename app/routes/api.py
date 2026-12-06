@@ -6,7 +6,7 @@ from ..extensions import db
 from ..helpers.auth import login_required
 from ..helpers.permissions import Perms, get_user_perms, Group
 from ..helpers.server import _json_error, _json_success
-from ..models import Notice, Equipment
+from ..models import Notice, Equipment, User
 
 from collections.abc import Mapping
 
@@ -104,7 +104,13 @@ def create_equipment():
         return _json_error('Failed to add new equipment')
     return _json_success({'equipment':equipment.serialise()})
 
-
+@bp.route("/members", methods=["GET"])
+@login_required
+def fetch_member_list():
+    if Perms.MANAGE_MEMBERS not in get_user_perms():
+        return _json_error('You are not authorised')
+    members = User.query.all()
+    return _json_success({'members':[m.serialise() for m in members]})
 
 # @bp.route("/scuta", methods=["POST"])
 # def set_current_user_to_admin():

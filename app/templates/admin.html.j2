@@ -1,0 +1,50 @@
+<section>
+    <header>Admin Panel</header>
+    <div class="seperator coloured"></div>
+    
+    <header>Members</header>
+    <table id="member-table">
+
+    </table>
+
+    <script>
+        async function buildMemberTable() {
+            const table = document.getElementById('member-table');
+
+            const response = await fetch('/api/members',
+                {
+                    method: 'GET'
+                }
+
+            )
+
+            if (!response.ok) {
+                throw new Error(`${response.status} : ${response.statusText}`)
+            }
+            const data = await response.json()
+
+            console.log(data)
+
+            const board = document.getElementById('board')
+            board.innerHTML = ''
+
+            for (const notice of data['notices']) {
+                
+                const n = document.createElement('div')
+                n.classList.add('notice')
+
+                n.innerHTML = `
+                    <header>${notice['title']}</header>
+                    <div class="date">${notice['date']}<div>
+                    <div class="text">${marked.parse(notice['content'])}</div
+                `
+
+                board.appendChild(n)
+            }
+        }
+
+        $(()=>{
+
+        })
+    </script>
+</section>
