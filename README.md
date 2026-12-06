@@ -6,6 +6,8 @@ View updates on our club, our members' projects and any upcoming events!
 
 Visit us at https://jmsshc.dino.icu/
 
+![alt text](cover.png)
+
 
 ## Club Members
 Access to a noticeboard for updates and any news
