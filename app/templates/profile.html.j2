@@ -51,7 +51,7 @@
         }
     </style>
     <div>
-        <header>Welcome, {{session["user"]["name"]}}!</header>
+        <header>Welcome, member!</header>{# PREVIEW {{session["user"]["name"]}}!</header> #}
         <a id="logout-link" href="{{url_for('auth.logout')}}">Log Out</a>
         <a id="logoutdelete-link" href="{{url_for('auth.logoutdelete')}}">Log Out & Delete Data</a>
     </div>
