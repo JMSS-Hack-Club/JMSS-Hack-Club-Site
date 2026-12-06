@@ -124,8 +124,8 @@ def logout():
 @bp.route("/logoutdelete")
 @login_required
 def logoutdelete():
-    uid = session['user']['data']['id']
-    usub = session['user']['data']['sub']
+    uid = session['user']['data'].get('id','')
+    usub = session['user']['data'].get('sub','')
     user = User.query.filter(User.id == uid, User.sub == usub).first()
     if user:
         try:
